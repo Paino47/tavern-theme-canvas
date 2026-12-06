@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202522">
+<title>酒馆美化画布</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">▧</div><div><div class="brand-name">酒馆美化画布</div><div class="brand-sub">SILLYTAVERN THEME WORKSPACE</div></div></div>
+    <input id="projectName" class="project-name" value="未命名主题" aria-label="主题名称">
+    <div class="top-spacer"></div>
+    <div class="status" id="saveStatus">本地自动保存</div>
+    <button class="btn ghost small" id="importProjectBtn" title="打开画布工程">打开工程</button>
+    <button class="btn ghost small" id="exportProjectBtn" title="保存可继续编辑的工程">保存工程</button>
+    <button class="btn ghost small" id="importThemeBtn">导入主题</button>
+    <button class="btn primary" id="exportThemeBtn">导出酒馆 JSON ↗</button>
+    <input type="file" id="themeFileInput" accept=".json,application/json" hidden>
+    <input type="file" id="projectFileInput" accept=".taverncanvas.json,.json,application/json" hidden>
+  </header>
+  <div class="workspace">
+    <aside class="panel left-panel" id="leftPanel">
+      <div class="panel-tabs">
+        <button class="tab active" data-tab="components">组件</button>
+        <button class="tab" data-tab="assets">素材</button>
+        <button class="tab" data-tab="layers">图层</button>
+      </div>
+      <div class="panel-content" id="leftContent"></div>
+    </aside>
+    <main class="canvas-panel">
+      <div class="canvas-toolbar">
+        <span class="tool-label">预览</span>
+        <div class="segmented"><button class="active" data-device="desktop">桌面端</button><button data-device="mobile">手机端</button></div>
+        <div class="toolbar-spacer"></div>
+        <button class="btn small ghost" id="undoBtn" title="撤销">↶</button>
+        <button class="btn small ghost" id="redoBtn" title="重做">↷</button>
+        <span class="zoom-readout" id="zoomReadout">100%</span>
+        <button class="btn small ghost" id="zoomOut">−</button><button class="btn small ghost" id="zoomIn">＋</button>
+        <button class="btn small ghost" id="resetView">适配</button>
+      </div>
+      <div class="canvas-viewport" id="canvasViewport">
+        <div class="stage-wrap" id="stageWrap">
+          <div class="stage" id="stage">
+            <div class="st-wallpaper" id="stageWallpaper"></div>
+            <div class="st-topbar stage-node" data-node="topbar" id="topbarNode"><div class="st-logo">SillyTavern</div><div class="st-nav">
+              <div class="nav-icon stage-node" data-node="navCharacters" title="角色">♙</div>
+              <div class="nav-icon stage-node" data-node="navChats" title="聊天">▤</div>
+              <div class="nav-icon stage-node" data-node="navExtensions" title="扩展">⌘</div>
+              <div class="nav-icon stage-node" data-node="navSettings" title="设置">⚙</div>
+            </div><div class="st-user">U</div></div>
+            <div class="st-body"><aside class="st-side stage-node" data-node="sidebar"><div class="side-title">Conversations</div><div class="side-item active">✦ 角色对话</div><div class="side-item">♡ 收藏角色</div><div class="side-item">▧ 最近聊天</div><div class="side-item">⚙ 设置</div></aside>
+              <section class="st-chat stage-node" data-node="chatArea"><div class="chat-head">一段新的故事</div>
+                <div class="mes ai stage-node" data-node="aiMessage"><div class="mes-top"><div class="avatar stage-node" data-node="aiAvatar">A</div><strong>Character</strong><span>· 14:32</span></div><p class="stage-node" data-node="aiText">窗外的光线缓慢移动，落在桌沿与摊开的书页之间。<strong>他抬眼看向你</strong>，像是早已等候多时。</p><div class="timestamp">今天 14:32</div></div>
+                <div class="mes user stage-node" data-node="userMessage"><div class="mes-top"><div class="avatar user-avatar stage-node" data-node="userAvatar">U</div><strong>你</strong><span>· 14:33</span></div><p class="stage-node" data-node="userText">我想试试新的界面美化。</p><div class="timestamp">今天 14:33</div></div>
+                <div class="mes ai"><div class="mes-top"><div class="avatar">A</div><strong>Character</strong><span>· 14:34</span></div><p>那么，就从这里开始吧。</p><div class="timestamp">今天 14:34</div></div>
+              </section>
+            </div>
+            <div class="st-composer stage-node" data-node="composer"><div class="composer-tools stage-node" data-node="composerTools"><span>＋</span><span>▧</span><span>☷</span></div><div class="composer-placeholder stage-node" data-node="inputArea">写下你的消息……</div><div class="send-btn stage-node" data-node="sendButton">➤</div></div>
+            <div class="deco-layer" id="decoLayer"></div>
+          </div>
+          <div class="stage-hint" id="stageHint">选择组件后可拖动定位 · 添加素材后可选择画布位置</div>
+        </div>
+      </div>
+    </main>
+    <aside class="panel right-panel"><div class="panel-tabs"><button class="tab active">属性</button><button class="tab" id="themeSettingsTab">主题设置</button></div><div class="panel-content" id="rightContent"></div></aside>
+  </div>
+</div>
+<div class="modal-backdrop" id="exportModal"><div class="modal"><h2>酒馆主题 JSON 已生成</h2><p>这是 SillyTavern 原生 UI Theme JSON。画布工程文件是另一种格式，请使用「保存工程」保留图层、URL 素材和编辑状态。</p><pre id="jsonPreview"></pre><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" id="closeModal">关闭</button><button class="btn primary" id="downloadFromModal">下载 JSON</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="./scripts/editor-core.js"></script>
+<script src="./scripts/editor-ui.js"></script>
+</body>
+</html>
