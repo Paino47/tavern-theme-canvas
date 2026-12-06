@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 
 const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
 const preview = readFileSync(resolve(process.cwd(), 'preview.html'), 'utf8');
+const build = readFileSync(resolve(process.cwd(), 'scripts', 'build.mjs'), 'utf8');
 const scriptFiles = ['editor-core-1.js','editor-core-2.js','editor-core-3.js','editor-core-4.js','editor-ui-1.js','editor-ui-2.js','editor-ui-3.js'];
 const script = scriptFiles.map((name) => {
   const src = `./scripts/${name}`;
