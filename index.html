@@ -63,12 +63,12 @@
                 <div class="mes" mesid="1" ch_name="Character" is_user="false" is_system="false" data-node="aiMessage">
                   <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
                   <div class="mesAvatarWrapper stage-node" data-node="aiAvatar"><div class="avatar"><img src="" alt=""></div><div class="mesIDDisplay"></div><div class="mes_timer"></div><div class="tokenCounterDisplay"></div></div>
-                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">Character</span><small class="timestamp">14:32</small></div></div><div class="mes_buttons"><div class="mes_button extraMesButtonsHint">⋯</div></div></div><div class="mes_text stage-node" data-node="aiText"><p>窗外的光线缓慢移动，落在桌沿与摊开的书页之间。他抬眼看向你，像是早已等候多时。</p></div></div>
+                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween stage-node" data-node="aiName"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">Character</span><small class="timestamp">14:32</small></div></div><div class="mes_buttons stage-node" data-node="messageActions"><div class="mes_button extraMesButtonsHint">⋯</div></div></div><div class="mes_text stage-node" data-node="aiText"><p>窗外的光线缓慢移动，落在桌沿与摊开的书页之间。他抬眼看向你，像是早已等候多时。</p></div></div>
                 </div>
                 <div class="mes" mesid="2" ch_name="You" is_user="true" is_system="false" data-node="userMessage">
                   <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
                   <div class="mesAvatarWrapper stage-node" data-node="userAvatar"><div class="avatar"><img src="" alt=""></div><div class="mesIDDisplay"></div><div class="mes_timer"></div><div class="tokenCounterDisplay"></div></div>
-                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">You</span><small class="timestamp">14:33</small></div></div><div class="mes_buttons"><div class="mes_button extraMesButtonsHint">⋯</div></div></div><div class="mes_text stage-node" data-node="userText"><p>我想试试新的界面美化。</p></div></div>
+                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween stage-node" data-node="userName"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">You</span><small class="timestamp">14:33</small></div></div><div class="mes_buttons"><div class="mes_button extraMesButtonsHint">⋯</div></div></div><div class="mes_text stage-node" data-node="userText"><p>我想试试新的界面美化。</p></div></div>
                 </div>
                 <div class="mes" mesid="3" ch_name="Character" is_user="false" is_system="false"><div class="mesAvatarWrapper"><div class="avatar"><img src="" alt=""></div></div><div class="mes_block"><div class="ch_name"><span class="name_text">Character</span></div><div class="mes_text"><p>那么，就从这里开始吧。</p></div></div></div>
               </div>
@@ -76,9 +76,9 @@
                 <div id="send_form" class="stage-node" data-node="composer">
                   <div id="file_form" class="displayNone"></div>
                   <div id="nonQRFormItems">
-                    <div id="leftSendForm" class="alignContentCenter stage-node" data-node="composerTools"><div id="options_button">☰</div></div>
+                    <div id="leftSendForm" class="alignContentCenter stage-node" data-node="composerTools"><div id="options_button" class="stage-node" data-node="optionsButton">☰</div></div>
                     <textarea id="send_textarea" class="stage-node" data-node="inputArea" placeholder="Type a message"></textarea>
-                    <div id="rightSendForm" class="alignContentCenter"><div id="send_but" class="stage-node" data-node="sendButton">➤</div></div>
+                    <div id="rightSendForm" class="alignContentCenter stage-node" data-node="composerRightTools"><div id="send_but" class="stage-node" data-node="sendButton">➤</div></div>
                   </div>
                 </div>
               </div>
