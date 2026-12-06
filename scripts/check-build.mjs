@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 const html=readFileSync(resolve(process.cwd(),'index.html'),'utf8');
-const files=['editor-core-1.js','editor-core-2.js','editor-core-3.js','editor-core-4.js','editor-ui-1.js','editor-ui-2.js','editor-ui-3.js'];
+const files=['preview.js','editor-core-1.js','editor-core-2.js','editor-core-3.js','editor-core-4.js','editor-ui-1.js','editor-ui-2.js','editor-ui-3.js'];
 const script=files.map(name=>{const src=`./scripts/${name}`;if(!html.includes(`src="${src}"`))throw new Error(`HTML 未加载脚本：${src}`);return readFileSync(resolve(process.cwd(),'scripts',name),'utf8');}).join('\n');
 new Function(script);
 const css=readFileSync(resolve(process.cwd(),'styles.css'),'utf8');
