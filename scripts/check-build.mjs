@@ -46,9 +46,14 @@ const expectedThemeKeys = [
 for (const key of expectedThemeKeys) {
   if (!(key in defaultTheme)) throw new Error(`默认主题缺少原生字段：${key}`);
 }
-for (const selector of ['#top-bar','#top-settings-holder','#sheld','#chat','#send_form','#leftSendForm','#send_textarea','#rightSendForm','#send_but','#right-nav-panel']) {\n  const id = selector.slice(1);\n  if (!preview.includes(`id=\\"${id}\\"`)) throw new Error(`官方预览缺少真实节点：${selector}`);\n}\nfor (const [id, node] of Object.entries(nodeMeta)) {
+for (const selector of ['#top-bar','#top-settings-holder','#sheld','#chat','#send_form','#leftSendForm','#send_textarea','#rightSendForm','#send_but','#right-nav-panel']) {
+  const id = selector.slice(1);
+  if (!preview.includes(`id="${id}"`)) throw new Error(`官方预览缺少真实节点：${selector}`);
+}
+for (const [id, node] of Object.entries(nodeMeta)) {
   if (!defaultNodes[id]) throw new Error(`组件 ${id} 缺少默认属性`);
-  if (!node.selector || !node.label) throw new Error(`组件 ${id} 缺少选择器或名称`);\n  if (!preview.includes(`data-node=\\"${id}\\"`)) throw new Error(`官方预览未挂载可编辑节点：${id}`);
+  if (!node.selector || !node.label) throw new Error(`组件 ${id} 缺少选择器或名称`);
+  if (!preview.includes(`data-node="${id}"`)) throw new Error(`官方预览未挂载可编辑节点：${id}`);
 }
 
 const generateStart = script.indexOf('function generateLayoutCss(){');
