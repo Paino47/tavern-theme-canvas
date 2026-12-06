@@ -1,0 +1,10 @@
+{
+  "name": "tavern-theme-canvas",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check-build.mjs",
+    "build": "npm test && node scripts/build.mjs"
+  }
+}
