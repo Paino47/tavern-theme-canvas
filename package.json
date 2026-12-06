@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node scripts/check-build.mjs",
-    "build": "npm test && node scripts/build.mjs"
+    "build": "npm test && node scripts/build.mjs",
+    "deploy": "npx wrangler@latest deploy"
   }
 }
