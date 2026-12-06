@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SillyTavern Preview Fixture</title>
+<link rel="stylesheet" href="https://raw.githubusercontent.com/SillyTavern/SillyTavern/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://raw.githubusercontent.com/SillyTavern/SillyTavern/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/css/solid.min.css">
+<link rel="stylesheet" href="https://raw.githubusercontent.com/SillyTavern/SillyTavern/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/css/brands.min.css">
+<link rel="stylesheet" href="https://raw.githubusercontent.com/SillyTavern/SillyTavern/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/style.css">
+<link rel="stylesheet" href="https://raw.githubusercontent.com/SillyTavern/SillyTavern/82b64a45c34facbc98ff4b9f33c067d3ccab6a17/public/css/mobile-styles.css">
+<style>
+:root{--sheldWidth:min(980px,100vw);--SmartThemeBodyColor:#e7e7e2;--SmartThemeEmColor:#c2c2b9;--SmartThemeUnderlineColor:#c8decf;--SmartThemeQuoteColor:#d5b18a;--SmartThemeBlurTintColor:rgba(29,31,30,.96);--SmartThemeChatTintColor:rgba(29,31,30,.88);--SmartThemeUserMesBlurTintColor:rgba(50,62,52,.8);--SmartThemeBotMesBlurTintColor:rgba(50,50,50,.78);--SmartThemeBorderColor:rgba(255,255,255,.16);--SmartThemeShadowColor:rgba(0,0,0,.28);--blurStrength:8;--shadowWidth:1}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#242425;color:var(--SmartThemeBodyColor);font-family:"Noto Sans",sans-serif}
+#previewRoot{position:relative;width:100vw;height:100vh;overflow:hidden;background:#242425}
+#bg1{background-image:linear-gradient(135deg,#252a28,#333735 55%,#252729);background-size:cover;background-position:center}
+#top-settings-holder .drawer{min-width:0}
+#right-nav-panel{min-width:260px}
+#chat{padding:14px 10px 12px}
+.mes{cursor:grab}
+.mes[is_user="true"] .mes_block{background:var(--SmartThemeUserMesBlurTintColor);border-radius:8px;padding:8px 12px}
+.mes[is_user="false"] .mes_block{background:var(--SmartThemeBotMesBlurTintColor);border-radius:8px;padding:8px 12px}
+.mes_text{font-size:15px;line-height:1.75}
+#send_textarea{min-height:42px;resize:none;background:transparent;color:var(--SmartThemeBodyColor);border:0;outline:0;padding:8px;flex:1}
+#leftSendForm,#rightSendForm{align-items:center}
+#send_but,#mes_continue,#mes_impersonate,#options_button{display:flex;align-items:center;justify-content:center;cursor:grab}
+#right-nav-panel{z-index:4000}
+#decoLayer{position:absolute;inset:0;z-index:9000;pointer-events:none}
+.deco-image{position:absolute;pointer-events:auto;object-fit:contain;cursor:grab;filter:drop-shadow(0 5px 9px rgba(0,0,0,.2))}
+.deco-image.selected,[data-node].selected{outline:2px solid #c18d72!important;outline-offset:2px}
+.placement-active{cursor:crosshair}
+#previewRoot[data-avatar-style="1"] .mesAvatarWrapper .avatar,#previewRoot[data-avatar-style="2"] .mesAvatarWrapper .avatar{border-radius:0}
+#previewRoot[data-avatar-style="3"] .mesAvatarWrapper .avatar{border-radius:9px}
+#previewRoot[data-chat-style="0"] .mes{box-shadow:none}
+#previewRoot[data-chat-style="2"] .mes{box-shadow:none;border-color:transparent;background:transparent}
+</style>
+</head>
+<body class="no-blur">
+<div id="previewRoot">
+<div id="bg1"></div>
+<div id="top-bar" data-node="topbar"></div>
+<div id="top-settings-holder">
+<div id="ai-config-button" class="drawer"><div class="drawer-toggle drawer-header"><div id="leftNavDrawerIcon" data-node="navAiConfig" class="drawer-icon fa-solid fa-sliders fa-fw closedIcon" title="AI Response Configuration"></div></div><div id="left-nav-panel" class="drawer-content fillLeft">AI Response Configuration</div></div>
+<div id="sys-settings-button" class="drawer"><div class="drawer-toggle drawer-header"><div id="API-status-top" data-node="navApi" class="drawer-icon fa-solid fa-plug-circle-exclamation fa-fw closedIcon" title="API Connections"></div></div><div id="rm_api_block" class="drawer-content">API</div></div>
+<div id="WI-SP-button" class="drawer"><div class="drawer-toggle drawer-header"><div id="WIDrawerIcon" data-node="navChats" class="drawer-icon fa-solid fa-book-atlas fa-fw closedIcon" title="World Info"></div></div><div id="WorldInfo" class="drawer-content">World Info</div></div>
+<div id="user-settings-button" class="drawer"><div class="drawer-toggle"><div data-node="navSettings" class="drawer-icon fa-solid fa-user-cog fa-fw closedIcon" title="User Settings"></div></div><div id="user-settings-block" class="drawer-content">User Settings</div></div>
+<div id="extensions-settings-button" class="drawer"><div class="drawer-toggle"><div data-node="navExtensions" class="drawer-icon fa-solid fa-cubes fa-fw closedIcon" title="Extensions"></div></div><div id="rm_extensions_block" class="drawer-content">Extensions</div></div>
+<div id="persona-management-button" class="drawer"><div class="drawer-toggle"><div data-node="navPersona" class="drawer-icon fa-solid fa-face-smile fa-fw closedIcon" title="Persona Management"></div></div><div id="PersonaManagement" class="drawer-content">Persona Management</div></div>
+<div id="rightNavHolder" class="drawer"><div id="unimportantYes" class="drawer-toggle drawer-header"><div id="rightNavDrawerIcon" data-node="navCharacters" class="drawer-icon fa-solid fa-address-card fa-fw closedIcon" title="Character Management"></div></div><nav id="right-nav-panel" data-node="sidebar" class="drawer-content closedDrawer fillRight openDrawer"><div id="right-nav-panelheader" class="fa-solid fa-grip drag-grabber"></div><div class="flex-container wide100p"><div class="character_name_block"><span class="ch_name">Characters</span></div></div><div id="rm_print_characters_block"><div class="entity_block flex-container"><div class="avatar"><img src="https://placehold.co/56x56/555/fff?text=A" alt=""></div><div class="character_name_block"><span class="ch_name">Sample Character</span></div></div><div class="entity_block flex-container"><div class="avatar"><img src="https://placehold.co/56x56/555/fff?text=B" alt=""></div><div class="character_name_block"><span class="ch_name">Another Character</span></div></div></div></nav></div>
+</div>
+<div id="sheld">
+<div id="sheldheader" class="fa-solid fa-grip drag-grabber"></div>
+<div id="chat" data-node="chatArea">
+<div class="mes" mesid="0" ch_name="Character" is_user="false" is_system="false" bookmark_link="" data-node="aiMessage">
+<div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
+<div class="mesAvatarWrapper" data-node="aiAvatar"><div class="avatar"><img src="https://placehold.co/72x72/68766a/fff?text=C" alt="Character"></div><div class="mesIDDisplay"></div><div class="mes_timer"></div><div class="tokenCounterDisplay"></div></div>
+<div class="swipe_left fa-solid fa-chevron-left"></div>
+<div class="mes_block"><div class="ch_name flex-container justifySpaceBetween"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">Character</span><small class="timestamp">Today 14:32</small></div></div><div class="mes_buttons"><div title="Message Actions" class="mes_button extraMesButtonsHint fa-solid fa-ellipsis"></div><div class="mes_button mes_edit fa-solid fa-pencil"></div></div><div class="mes_edit_buttons"></div></div><details class="mes_reasoning_details"><summary class="mes_reasoning_summary"><span class="mes_reasoning_header_title">Thought for some time</span></summary><div class="mes_reasoning"></div></details><div class="mes_text" data-node="aiText"><p>The light shifts slowly across the room. He looks up at you, as if he has been waiting for a while.</p><p><strong>“You came.”</strong></p></div><div class="mes_media_wrapper"></div><div class="mes_file_wrapper"></div><div class="mes_bias"></div></div>
+<div class="flex-container swipeRightBlock flexFlowColumn flexNoGap"><div class="swipe_right fa-solid fa-chevron-right"></div><div class="swipes-counter"></div></div>
+</div>
+<div class="mes" mesid="1" ch_name="You" is_user="true" is_system="false" bookmark_link="" data-node="userMessage">
+<div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
+<div class="mesAvatarWrapper" data-node="userAvatar"><div class="avatar"><img src="https://placehold.co/72x72/b68d78/fff?text=Y" alt="You"></div><div class="mesIDDisplay"></div><div class="mes_timer"></div><div class="tokenCounterDisplay"></div></div>
+<div class="swipe_left fa-solid fa-chevron-left"></div>
+<div class="mes_block"><div class="ch_name flex-container justifySpaceBetween"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">You</span><small class="timestamp">Today 14:33</small></div></div><div class="mes_buttons"><div title="Message Actions" class="mes_button extraMesButtonsHint fa-solid fa-ellipsis"></div><div class="mes_button mes_edit fa-solid fa-pencil"></div></div><div class="mes_edit_buttons"></div></div><div class="mes_text" data-node="userText"><p>I want to try a new interface theme.</p></div><div class="mes_media_wrapper"></div><div class="mes_file_wrapper"></div><div class="mes_bias"></div></div>
+<div class="flex-container swipeRightBlock flexFlowColumn flexNoGap"><div class="swipe_right fa-solid fa-chevron-right"></div><div class="swipes-counter"></div></div>
+</div>
+<div class="mes last_mes" mesid="2" ch_name="Character" is_user="false" is_system="false" bookmark_link=""><div class="mesAvatarWrapper"><div class="avatar"><img src="https://placehold.co/72x72/68766a/fff?text=C" alt="Character"></div></div><div class="mes_block"><div class="ch_name"><span class="name_text">Character</span><small class="timestamp">Today 14:34</small></div><div class="mes_text"><p>Then, let us begin here.</p></div></div></div>
+</div>
+<div id="form_sheld"><div id="dialogue_del_mes"><div id="dialogue_del_mes_ok" class="menu_button">Delete</div><div id="dialogue_del_mes_cancel" class="menu_button">Cancel</div></div>
+<div id="send_form" class="no-connection" data-node="composer"><form id="file_form" class="wide100p displayNone"></form><div id="nonQRFormItems"><div id="leftSendForm" class="alignContentCenter" data-node="composerTools"><div id="options_button" class="fa-solid fa-bars interactable" data-node="optionsButton" title="Options"></div></div><textarea id="send_textarea" class="mdHotkeys" data-node="inputArea" placeholder="Type a message…"></textarea><div id="rightSendForm" class="alignContentCenter"><div id="mes_continue" class="fa-fw fa-solid fa-arrow-right interactable" data-node="continueButton" title="Continue the last message"></div><div id="mes_impersonate" class="fa-solid fa-user-secret interactable" data-node="impersonateButton" title="Ask AI to write your message"></div><div id="send_but" class="fa-solid fa-paper-plane interactable" data-node="sendButton" title="Send a message"></div></div></div></div>
+</div>
+</div>
+<div id="decoLayer"></div>
+</div>
+</body>
+</html>
