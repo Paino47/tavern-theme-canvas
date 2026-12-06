@@ -17,7 +17,7 @@ userText:{label:"用户消息正文",icon:"¶",selector:'.mes[is_user="true"] .m
 composer:{label:"消息输入表单",icon:"▱",selector:"#send_form",x:0,y:0,width:740,height:58,category:"input",description:"官方发送表单容器"},
 composerTools:{label:"输入栏左侧工具",icon:"✣",selector:"#leftSendForm",x:0,y:0,width:90,height:34,category:"icon",description:"官方输入栏左侧工具容器"},
 inputArea:{label:"消息输入框",icon:"✎",selector:"#send_textarea",x:0,y:0,width:520,height:40,category:"input",description:"官方消息 textarea"},
-sendButton:{label:"发送按钮",icon:"➤",selector:"#send_but",x:0,y:0,width:33,height:33,category:"icon",description:"官方发送按钮"}
+sendButton:{label:"发送按钮",icon:"➤",selector:"#send_but",x:0,y:0,width:33,height:33,category:"icon",description:"官方发送按钮"},
 aiName:{label:"角色消息名称栏",icon:"Aa",selector:'.mes[is_user="false"] .ch_name',x:0,y:0,width:680,height:32,category:"message",description:"官方消息名称与时间戳容器"},
 userName:{label:"用户消息名称栏",icon:"Aa",selector:'.mes[is_user="true"] .ch_name',x:0,y:0,width:610,height:32,category:"message",description:"官方用户消息名称与时间戳容器"},
 messageActions:{label:"消息操作区",icon:"⋯",selector:'.mes[is_user="false"] .mes_buttons',x:0,y:0,width:90,height:32,category:"icon",description:"官方消息操作按钮容器"},
@@ -41,7 +41,7 @@ userText:{dx:0,dy:0,width:610,height:55,bg:"transparent",color:"#384139",radius:
 composer:{dx:0,dy:0,width:740,height:58,bg:"rgba(249,248,241,.96)",color:"#495747",radius:13,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
 composerTools:{dx:0,dy:0,width:90,height:34,bg:"transparent",color:"#84927d",radius:6,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
 inputArea:{dx:0,dy:0,width:520,height:40,bg:"transparent",color:"#495747",radius:6,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
-sendButton:{dx:0,dy:0,width:33,height:33,bg:"#82977e",color:"#ffffff",radius:9,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0}
+sendButton:{dx:0,dy:0,width:33,height:33,bg:"#82977e",color:"#ffffff",radius:9,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
 aiName:{dx:0,dy:0,width:680,height:32,bg:"transparent",color:"#81907b",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
 userName:{dx:0,dy:0,width:610,height:32,bg:"transparent",color:"#81907b",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
 messageActions:{dx:0,dy:0,width:90,height:32,bg:"transparent",color:"#81907b",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
