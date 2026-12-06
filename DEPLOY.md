@@ -1,40 +1,45 @@
-# 发布为在线网页（Cloudflare Pages + GitHub）
+# 发布到现有 Cloudflare Worker
 
-这是一个纯静态网页项目，不需要数据库、登录后端、Workers Functions、常驻服务器或 Railway 服务。
+本项目使用 Cloudflare Workers Static Assets。它是一个纯静态前端网页，不需要 API Worker 代码、数据库、图床或常驻服务器。
 
-## 1. 连接 Cloudflare Pages
+## 1. 使用已创建的 Worker
 
-1. 登录 Cloudflare Dashboard，进入 **Workers & Pages**。
-2. 选择 **Create application → Pages → Connect to Git**。
-3. 连接 GitHub，并选择 `Paino47/tavern-theme-canvas`。
-4. Framework preset 选择 **None**。
-5. Build command 填写 `npm run build`。
-6. Build output directory 填写 `dist`。
-7. Production branch 选择 `main`。
-8. 保存并部署。
+Cloudflare 控制台中已存在名为 `tavern-theme-canvas` 的 Worker。不要再新建一个同名 Pages 项目。
 
-构建时会先执行 `npm test`。检查器会读取 HTML、CSS 和拆分后的七个 JavaScript 文件，验证语法、17 个组件配置、CSS 生成与主题 JSON / 工程 JSON 分离；检查失败时不会发布构建产物。
+1. 打开 Workers & Pages。
+2. 选择现有的 `tavern-theme-canvas` Worker。
+3. 进入 **Settings → Builds**。
+4. 选择 **Connect**，连接 GitHub。
+5. 选择仓库 `Paino47/tavern-theme-canvas`。
+6. Production branch 选择 `main`。
+7. Root directory 保持仓库根目录（`/` 或留空）。
+8. Build command：`npm run build`。
+9. Deploy command：`npx wrangler@latest deploy`。
+10. 保存并开始构建。
 
-部署完成后会获得 `https://项目名.pages.dev` 网址。访问者直接打开网址，不需要下载网页或登录。
+## 2. Wrangler 配置
 
-## 2. 日常更新
+仓库根目录的 `wrangler.jsonc` 已设置：
+- Worker name：`tavern-theme-canvas`（必须与 Cloudflare 控制台中的 Worker 名称一致）。
+- Static assets directory：`./dist`。
+- SPA fallback：`single-page-application`。
 
-- 本地修改源码后运行 `npm test` 或 `npm run build`。
-- 推送到 `main` 会触发正式部署。
-- 推送到其他分支会生成预览部署（请在 Cloudflare 项目设置中保留相应分支预览）。
-- 检查预览网址后，再将修改合并到 `main`。
+构建过程先运行 `npm test`，再生成 `dist/`；Deploy command 使用 Wrangler 将静态文件发布到 Worker。
 
-## 3. 账号与权限
+## 3. 部署完成后
 
-Cloudflare Pages 的 Git 集成需要使用者自行登录 Cloudflare 并授权 GitHub。不要把 Cloudflare API Token、GitHub Personal Access Token 或账户密码写进源码或发送到聊天中。
+Cloudflare 会提供 `workers.dev` 地址。打开该地址即可直接使用画布，不需要访客下载网页或登录。
 
-## 4. 项目边界与计费
+后续推送到 `main` 会触发自动构建和部署。可以在 Worker Settings → Builds 中配置 Preview branches，让非生产分支生成预览版本。
 
-- Pages 只托管 `dist/` 下的静态资源。
-- 图片只保留外部 URL，不向 Cloudflare 上传图片文件。
-- 用户访问网页、拖动元素、粘贴 URL 和在本地生成酒馆 JSON，不会触发新的网站构建。
-- 只有源码提交触发的部署构建才会消耗 Pages 构建额度；具体免费额度与限制以 Cloudflare 当期官方方案页面为准。
+## 4. 安全与费用边界
 
-## 第一次部署的重要选择
+- 本项目不添加 API、数据库或图片存储。
+- 外部图片只以 URL 形式引用。
+- 用户访问、拖动素材、保存工程和生成酒馆 JSON 均在浏览器内完成。
+- 不需要添加任何环境变量或 Secret。
+- Workers Static Assets 负责缓存和分发静态网页。具体免费请求、资源和构建额度以 Cloudflare 当前计划为准。
 
-第一次创建项目时，直接选择 **Connect to Git**，不要先用 Direct Upload 创建 Pages 项目。Direct Upload 与 Git 集成创建的项目类型不能直接互相切换。
+## 5. 如果当前 Worker 已经有其他代码
+
+确认该 Worker 就是本项目专用的 `tavern-theme-canvas`，再连接此仓库。部署会使用仓库的 Wrangler 配置与 `dist/` 静态资源更新这个 Worker。如果它原本承担其他业务，请不要覆盖，应该另外新建一个独立 Worker。
