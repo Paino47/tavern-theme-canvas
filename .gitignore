@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+*-backup.html
+check.js
+test-*.json
+test_v*.py
+dist/
