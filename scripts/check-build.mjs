@@ -7,7 +7,7 @@ const script = scriptFiles.map((name) => {
   const src = `./scripts/${name}`;
   if (!html.includes(`src=\"${src}\"`)) throw new Error(`HTML 未加载脚本：${src}`);
   return readFileSync(resolve(process.cwd(), 'scripts', name), 'utf8');
-}).join('\\n');
+}).join('\n');
 new Function(script);
 if (!html.includes('href=\"./styles.css\"')) throw new Error('HTML 未加载样式表');
 
@@ -30,9 +30,9 @@ const getConst = (name, nextMarker) => {
   return new Function(`${source}; return ${name};`)();
 };
 
-const defaultTheme = getConst('DEFAULT_THEME', '\\nconst NODE_META=');
-const nodeMeta = getConst('NODE_META', '\\nconst DEFAULT_NODES=');
-const defaultNodes = getConst('DEFAULT_NODES', '\\nlet state=');
+const defaultTheme = getConst('DEFAULT_THEME', '\nconst NODE_META=');
+const nodeMeta = getConst('NODE_META', '\nconst DEFAULT_NODES=');
+const defaultNodes = getConst('DEFAULT_NODES', '\nlet state=');
 
 const expectedThemeKeys = [
   'name', 'blur_strength', 'main_text_color', 'italics_text_color',
@@ -51,7 +51,7 @@ for (const [id, node] of Object.entries(nodeMeta)) {
 }
 
 const generateStart = script.indexOf('function generateLayoutCss(){');
-const generateEnd = script.indexOf('\\nfunction buildTheme()', generateStart);
+const generateEnd = script.indexOf('\nfunction buildTheme()', generateStart);
 if (generateStart < 0 || generateEnd < 0) throw new Error('缺少 CSS 生成函数');
 const generateFunctionSource = script.slice(generateStart, generateEnd);
 const state = {
@@ -76,7 +76,7 @@ for (const token of ['.mes[is_user="false"]', 'translate(12px,-8px)', 'z-index:7
   if (!generatedCss.includes(token)) throw new Error(`生成 CSS 缺少预期内容：${token}`);
 }
 const buildStart = script.indexOf('function buildTheme(){');
-const buildEnd = script.indexOf('\\nfunction download(', buildStart);
+const buildEnd = script.indexOf('\nfunction download(', buildStart);
 if (buildStart < 0 || buildEnd < 0) throw new Error('缺少主题 JSON 生成函数');
 const buildFunctionSource = script.slice(buildStart, buildEnd);
 const buildTheme = new Function('state','DEFAULT_THEME','generateLayoutCss', `${buildFunctionSource}; return buildTheme;`)(state, defaultTheme, generateLayoutCss);
