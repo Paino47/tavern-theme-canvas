@@ -104,4 +104,5 @@ for (const token of ['id="avatar_style"', 'id="chat_display"', 'id="media_displa
   if (!script.includes(token)) throw new Error(`缺少主题设置控件：${token}`);
 }
 
-if (!html.includes('preview.html') || !build.includes('preview.html')) throw new Error('构建未包含官方 DOM 预览页');\nconsole.log(`Build check passed: JS syntax, ${Object.keys(nodeMeta).length} official-DOM editable components, native SillyTavern theme JSON structure, generated CSS, and project/theme separation.`);
+if (!html.includes('preview.html') || !build.includes('preview.html')) throw new Error('构建未包含官方 DOM 预览页');
+console.log(`Build check passed: JS syntax, ${Object.keys(nodeMeta).length} official-DOM editable components, native SillyTavern theme JSON structure, generated CSS, and project/theme separation.`);
