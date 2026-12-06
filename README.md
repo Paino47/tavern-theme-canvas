@@ -27,12 +27,14 @@ npm run build
 
 ## 在线部署
 
-推荐使用 Cloudflare Pages 的 Git 集成：
+推荐连接 Cloudflare Workers Builds（本项目已准备 `wrangler.jsonc`）：
 
-- Framework preset：`None`
+- 选择现有 Worker：`tavern-theme-canvas`
+- Settings → Builds → Connect，连接本仓库
 - Build command：`npm run build`
-- Build output directory：`dist`
+- Deploy command：`npx wrangler@latest deploy`
 - Production branch：`main`
+- 静态资源目录由 `wrangler.jsonc` 指向 `dist/`
 
 推送到主分支会触发正式部署；其他分支可以生成预览部署。详细步骤见 [DEPLOY.md](./DEPLOY.md)。
 
