@@ -16,7 +16,7 @@ for(const id of ['top-bar','top-settings-holder','left-nav-panel','right-nav-pan
 if(/\.st-side|\.st-body|\.st-chat|\.st-composer|\.nav-icon|DECORATION_SLOTS/.test(script+css))throw new Error('检测到旧的伪造组件映射或伪元素装饰槽');
 const start=script.indexOf('function generateLayoutCss(){'),end=script.indexOf('\nfunction buildTheme()',start);if(start<0||end<0)throw new Error('缺少 CSS 导出函数');
 const source=script.slice(start,end);const state={device:'desktop',theme:{},nodes:structuredClone(nodes),assets:[],decorations:[{url:'https://images.example.test/deco.webp',x:140,y:180,width:120,height:90,visible:true}],backgroundUrl:'',extraCss:''};state.nodes.aiMessage.dx=12;state.nodes.aiMessage.dy=-8;state.nodes.aiMessage.zIndex=7;
-const cssUrl=v=>`url("${String(v).replace(/"/g,'%22')}")`;const generate=new Function('state','NODE_META','cssUrl',`${source};return generateLayoutCss;`)(state,meta,cssUrl);const generated=generate();
+const cssUrl=v=>`url("${String(v).replace(/"/g,'%22')}")`;const generate=new Function('state','NODE_META','DEFAULT_NODES','cssUrl',`${source};return generateLayoutCss;`)(state,meta,nodes,cssUrl);const generated=generate();
 for(const token of ['.mes[is_user="false"]','translate(12px,-8px)','z-index:7','#bg1{background-image:','https://images.example.test/deco.webp'])if(!generated.includes(token))throw new Error(`导出 CSS 缺少：${token}`);
 if(/::before|::after/.test(generated))throw new Error('导出 CSS 不得占用宿主伪元素');
 const defaultTheme=getConst('DEFAULT_THEME','\nconst NODE_META=');
