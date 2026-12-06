@@ -44,25 +44,8 @@
       </div>
       <div class="canvas-viewport" id="canvasViewport">
         <div class="stage-wrap" id="stageWrap">
-          <div class="stage" id="stage">
-            <div class="st-wallpaper" id="stageWallpaper"></div>
-            <div class="st-topbar stage-node" data-node="topbar" id="topbarNode"><div class="st-logo">SillyTavern</div><div class="st-nav">
-              <div class="nav-icon stage-node" data-node="navCharacters" title="角色">♙</div>
-              <div class="nav-icon stage-node" data-node="navChats" title="聊天">▤</div>
-              <div class="nav-icon stage-node" data-node="navExtensions" title="扩展">⌘</div>
-              <div class="nav-icon stage-node" data-node="navSettings" title="设置">⚙</div>
-            </div><div class="st-user">U</div></div>
-            <div class="st-body"><aside class="st-side stage-node" data-node="sidebar"><div class="side-title">Conversations</div><div class="side-item active">✦ 角色对话</div><div class="side-item">♡ 收藏角色</div><div class="side-item">▧ 最近聊天</div><div class="side-item">⚙ 设置</div></aside>
-              <section class="st-chat stage-node" data-node="chatArea"><div class="chat-head">一段新的故事</div>
-                <div class="mes ai stage-node" data-node="aiMessage"><div class="mes-top"><div class="avatar stage-node" data-node="aiAvatar">A</div><strong>Character</strong><span>· 14:32</span></div><p class="stage-node" data-node="aiText">窗外的光线缓慢移动，落在桌沿与摊开的书页之间。<strong>他抬眼看向你</strong>，像是早已等候多时。</p><div class="timestamp">今天 14:32</div></div>
-                <div class="mes user stage-node" data-node="userMessage"><div class="mes-top"><div class="avatar user-avatar stage-node" data-node="userAvatar">U</div><strong>你</strong><span>· 14:33</span></div><p class="stage-node" data-node="userText">我想试试新的界面美化。</p><div class="timestamp">今天 14:33</div></div>
-                <div class="mes ai"><div class="mes-top"><div class="avatar">A</div><strong>Character</strong><span>· 14:34</span></div><p>那么，就从这里开始吧。</p><div class="timestamp">今天 14:34</div></div>
-              </section>
-            </div>
-            <div class="st-composer stage-node" data-node="composer"><div class="composer-tools stage-node" data-node="composerTools"><span>＋</span><span>▧</span><span>☷</span></div><div class="composer-placeholder stage-node" data-node="inputArea">写下你的消息……</div><div class="send-btn stage-node" data-node="sendButton">➤</div></div>
-            <div class="deco-layer" id="decoLayer"></div>
-          </div>
-          <div class="stage-hint" id="stageHint">选择组件后可拖动定位 · 添加素材后可选择画布位置</div>
+          <div class="stage" id="stage"><iframe id="stageFrame" src="./preview.html" title="SillyTavern official DOM preview" loading="eager"></iframe></div>
+          <div class="stage-hint" id="stageHint">预览基于 SillyTavern 1.19.1 官方 DOM 与样式 · 选择组件后可拖动定位</div>
         </div>
       </div>
     </main>
