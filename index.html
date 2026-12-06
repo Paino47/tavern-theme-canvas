@@ -45,21 +45,44 @@
       <div class="canvas-viewport" id="canvasViewport">
         <div class="stage-wrap" id="stageWrap">
           <div class="stage" id="stage">
-            <div class="st-wallpaper" id="stageWallpaper"></div>
-            <div class="st-topbar stage-node" data-node="topbar" id="topbarNode"><div class="st-logo">SillyTavern</div><div class="st-nav">
-              <div class="nav-icon stage-node" data-node="navCharacters" title="角色">♙</div>
-              <div class="nav-icon stage-node" data-node="navChats" title="聊天">▤</div>
-              <div class="nav-icon stage-node" data-node="navExtensions" title="扩展">⌘</div>
-              <div class="nav-icon stage-node" data-node="navSettings" title="设置">⚙</div>
-            </div><div class="st-user">U</div></div>
-            <div class="st-body"><aside class="st-side stage-node" data-node="sidebar"><div class="side-title">Conversations</div><div class="side-item active">✦ 角色对话</div><div class="side-item">♡ 收藏角色</div><div class="side-item">▧ 最近聊天</div><div class="side-item">⚙ 设置</div></aside>
-              <section class="st-chat stage-node" data-node="chatArea"><div class="chat-head">一段新的故事</div>
-                <div class="mes ai stage-node" data-node="aiMessage"><div class="mes-top"><div class="avatar stage-node" data-node="aiAvatar">A</div><strong>Character</strong><span>· 14:32</span></div><p class="stage-node" data-node="aiText">窗外的光线缓慢移动，落在桌沿与摊开的书页之间。<strong>他抬眼看向你</strong>，像是早已等候多时。</p><div class="timestamp">今天 14:32</div></div>
-                <div class="mes user stage-node" data-node="userMessage"><div class="mes-top"><div class="avatar user-avatar stage-node" data-node="userAvatar">U</div><strong>你</strong><span>· 14:33</span></div><p class="stage-node" data-node="userText">我想试试新的界面美化。</p><div class="timestamp">今天 14:33</div></div>
-                <div class="mes ai"><div class="mes-top"><div class="avatar">A</div><strong>Character</strong><span>· 14:34</span></div><p>那么，就从这里开始吧。</p><div class="timestamp">今天 14:34</div></div>
-              </section>
+            <div id="bg1" class="st-wallpaper" data-node="background"></div>
+            <div id="top-bar" class="st-topbar stage-node" data-node="topbar">
+              <div class="st-logo">SillyTavern</div>
+              <div id="ai-config-button" class="drawer">
+                <div class="drawer-toggle drawer-header"><div id="leftNavDrawerIcon" class="drawer-icon stage-node" data-node="navAiConfig" title="AI Response Configuration">☷</div></div>
+                <div id="left-nav-panel" class="drawer-content stage-node" data-node="leftNavPanel"><div id="left-nav-panelheader" class="fa-solid fa-grip drag-grabber"></div><div class="scrollableInner"><strong>AI Response Configuration</strong><div class="preview-setting">Response settings</div><div class="preview-setting">Sampling parameters</div></div></div>
+              </div>
+              <div id="rightNavHolder" class="drawer">
+                <div id="unimportantYes" class="drawer-toggle drawer-header"><div id="rightNavDrawerIcon" class="drawer-icon stage-node" data-node="navCharacters" title="Character Management">▤</div></div>
+                <nav id="right-nav-panel" class="drawer-content stage-node" data-node="rightNavPanel"><div id="right-nav-panelheader" class="fa-solid fa-grip drag-grabber"></div><div id="CharListButtonAndHotSwaps"><div id="rm_button_characters">Characters</div><div class="hotswap avatars_inline"></div></div><div id="rm_PinAndTabs"><div id="right-nav-panel-tabs">Character list</div></div></nav>
+              </div>
             </div>
-            <div class="st-composer stage-node" data-node="composer"><div class="composer-tools stage-node" data-node="composerTools"><span>＋</span><span>▧</span><span>☷</span></div><div class="composer-placeholder stage-node" data-node="inputArea">写下你的消息……</div><div class="send-btn stage-node" data-node="sendButton">➤</div></div>
+            <div id="sheld" class="stage-node" data-node="chatShell">
+              <div id="sheldheader" class="fa-solid fa-grip drag-grabber"></div>
+              <div id="chat" class="stage-node" data-node="chatArea">
+                <div class="mes" mesid="1" ch_name="Character" is_user="false" is_system="false" data-node="aiMessage">
+                  <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
+                  <div class="mesAvatarWrapper stage-node" data-node="aiAvatar"><div class="avatar"><img src="" alt=""></div><div class="mesIDDisplay"></div><div class="mes_timer"></div><div class="tokenCounterDisplay"></div></div>
+                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">Character</span><small class="timestamp">14:32</small></div></div><div class="mes_buttons"><div class="mes_button extraMesButtonsHint">⋯</div></div></div><div class="mes_text stage-node" data-node="aiText"><p>窗外的光线缓慢移动，落在桌沿与摊开的书页之间。他抬眼看向你，像是早已等候多时。</p></div></div>
+                </div>
+                <div class="mes" mesid="2" ch_name="You" is_user="true" is_system="false" data-node="userMessage">
+                  <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
+                  <div class="mesAvatarWrapper stage-node" data-node="userAvatar"><div class="avatar"><img src="" alt=""></div><div class="mesIDDisplay"></div><div class="mes_timer"></div><div class="tokenCounterDisplay"></div></div>
+                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">You</span><small class="timestamp">14:33</small></div></div><div class="mes_buttons"><div class="mes_button extraMesButtonsHint">⋯</div></div></div><div class="mes_text stage-node" data-node="userText"><p>我想试试新的界面美化。</p></div></div>
+                </div>
+                <div class="mes" mesid="3" ch_name="Character" is_user="false" is_system="false"><div class="mesAvatarWrapper"><div class="avatar"><img src="" alt=""></div></div><div class="mes_block"><div class="ch_name"><span class="name_text">Character</span></div><div class="mes_text"><p>那么，就从这里开始吧。</p></div></div></div>
+              </div>
+              <div id="form_sheld">
+                <div id="send_form" class="stage-node" data-node="composer">
+                  <div id="file_form" class="displayNone"></div>
+                  <div id="nonQRFormItems">
+                    <div id="leftSendForm" class="alignContentCenter stage-node" data-node="composerTools"><div id="options_button">☰</div></div>
+                    <textarea id="send_textarea" class="stage-node" data-node="inputArea" placeholder="Type a message"></textarea>
+                    <div id="rightSendForm" class="alignContentCenter"><div id="send_but" class="stage-node" data-node="sendButton">➤</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="deco-layer" id="decoLayer"></div>
           </div>
           <div class="stage-hint" id="stageHint">选择组件后可拖动定位 · 添加素材后可选择画布位置</div>
