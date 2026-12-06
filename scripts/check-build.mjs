@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+const preview = readFileSync(resolve(process.cwd(), 'preview.html'), 'utf8');
 const scriptFiles = ['editor-core-1.js','editor-core-2.js','editor-core-3.js','editor-core-4.js','editor-ui-1.js','editor-ui-2.js','editor-ui-3.js'];
 const script = scriptFiles.map((name) => {
   const src = `./scripts/${name}`;
@@ -12,7 +13,7 @@ new Function(script);
 if (!html.includes('href=\"./styles.css\"')) throw new Error('HTML 未加载样式表');
 
 const requiredIds = [
-  'stage', 'stageWallpaper', 'leftContent', 'rightContent',
+  'stage', 'stageFrame', 'leftContent', 'rightContent',
   'importProjectBtn', 'exportProjectBtn', 'projectFileInput',
   'importThemeBtn', 'exportThemeBtn', 'themeFileInput',
   'exportModal', 'jsonPreview', 'themeSettingsTab',
@@ -45,9 +46,9 @@ const expectedThemeKeys = [
 for (const key of expectedThemeKeys) {
   if (!(key in defaultTheme)) throw new Error(`默认主题缺少原生字段：${key}`);
 }
-for (const [id, node] of Object.entries(nodeMeta)) {
+for (const selector of ['#top-bar','#top-settings-holder','#sheld','#chat','#send_form','#leftSendForm','#send_textarea','#rightSendForm','#send_but','#right-nav-panel']) {\n  const id = selector.slice(1);\n  if (!preview.includes(`id=\\"${id}\\"`)) throw new Error(`官方预览缺少真实节点：${selector}`);\n}\nfor (const [id, node] of Object.entries(nodeMeta)) {
   if (!defaultNodes[id]) throw new Error(`组件 ${id} 缺少默认属性`);
-  if (!node.selector || !node.label) throw new Error(`组件 ${id} 缺少选择器或名称`);
+  if (!node.selector || !node.label) throw new Error(`组件 ${id} 缺少选择器或名称`);\n  if (!preview.includes(`data-node=\\"${id}\\"`)) throw new Error(`官方预览未挂载可编辑节点：${id}`);
 }
 
 const generateStart = script.indexOf('function generateLayoutCss(){');
@@ -98,4 +99,4 @@ for (const token of ['id="avatar_style"', 'id="chat_display"', 'id="media_displa
   if (!script.includes(token)) throw new Error(`缺少主题设置控件：${token}`);
 }
 
-console.log(`Build check passed: JS syntax, ${Object.keys(nodeMeta).length} editable components, native SillyTavern theme JSON structure, generated CSS, and project/theme separation.`);
+if (!html.includes('preview.html') || !build.includes('preview.html')) throw new Error('构建未包含官方 DOM 预览页');\nconsole.log(`Build check passed: JS syntax, ${Object.keys(nodeMeta).length} official-DOM editable components, native SillyTavern theme JSON structure, generated CSS, and project/theme separation.`);
