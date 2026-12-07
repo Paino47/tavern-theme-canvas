@@ -11,7 +11,7 @@ const script=files.map(name=>{const src=`./scripts/${name}`;if(!html.includes(`s
 new Function(script);
 const css=readFileSync(resolve(process.cwd(),'styles.css'),'utf8');
 if(!script.includes('TAVERN_PREVIEW_COMMIT="82b64a45c34facbc98ff4b9f33c067d3ccab6a17"'))throw new Error('预览未锁定官方 SillyTavern release commit');
-if(!script.includes('attachShadow'))throw new Error('官方预览未隔离在 Shadow DOM');
+if(!script.includes("createElement('iframe')"))throw new Error('预览必须使用独立 iframe viewport 来应用完整官方 body/html 样式');
 if(!html.includes('href="./styles.css"'))throw new Error('HTML 未加载样式表');if(!/<div id="top-bar"[^>]*>\s*<\/div>/.test(html))throw new Error('此版本的 #top-bar 应保持为空容器');if((fullPreview.match(/class="drawer"/g)||[]).length!==9)throw new Error('预览必须包含官方九个顶层抽屉入口');if(!script.includes("stageRoot.addEventListener('click'"))throw new Error('预览缺少抽屉开合交互');
 const getConst=(name,next)=>{const start=script.indexOf(`const ${name}=`);if(start<0)throw new Error(`缺少常量：${name}`);const end=script.indexOf(next,start);if(end<0)throw new Error(`无法定位常量：${name}`);return new Function(`${script.slice(start,end).trim().replace(/;$/,'')};return ${name};`)();};
 const meta=getConst('NODE_META','\nconst DEFAULT_NODES=');
