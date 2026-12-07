@@ -174,7 +174,7 @@ Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;node.fontSize??=0;node
 let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),mobileNodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};
 let history=[],future=[],drag=null,latestBlob=null;
 function normalizeNodeMap(saved){return Object.fromEntries(Object.entries(DEFAULT_NODES).map(([id,base])=>[id,{...base,...(saved?.[id]||{})}]));}
-function activeNodes(){state.nodes=normalizeNodeMap(state.nodes);state.mobileNodes=normalizeNodeMap(state.mobileNodes||state.nodes);return state.device==="mobile"?state.mobileNodes:state.nodes;}
+function activeNodes(){if(!state.nodes)state.nodes=normalizeNodeMap();if(!state.mobileNodes)state.mobileNodes=normalizeNodeMap(state.nodes);return state.device==="mobile"?state.mobileNodes:state.nodes;}
 function snapshot(){return JSON.stringify({name:state.name,theme:state.theme,nodes:state.nodes,mobileNodes:state.mobileNodes,assets:state.assets,decorations:state.decorations,selected:state.selected,extraCss:state.extraCss,backgroundUrl:state.backgroundUrl});}
 function pushHistory(){history.push(snapshot());if(history.length>40)history.shift();future=[];}
 function restoreSnapshot(raw){const x=JSON.parse(raw);Object.assign(state,x);renderAll();}
@@ -187,4 +187,4 @@ function validSelector(value){const selector=String(value||'').trim();if(!select
 function safeKey(value,fallback){const key=String(value||'').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,64);return key||fallback;}
 function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(notify.t);notify.t=setTimeout(()=>t.classList.remove('show'),2200)}
 function saveLocal(){if(localStorage.getItem('tavern-canvas-auto-save')==='false'){$('#saveStatus').textContent='自动保存已关闭';return;}try{localStorage.setItem('tavern-canvas-editor-v2',JSON.stringify(projectPayload()));$('#saveStatus').textContent='已自动保存到本机';}catch(e){$('#saveStatus').textContent='本地空间不足，请保存工程文件';}}
-function loadLocal(){try{const raw=localStorage.getItem('tavern-canvas-editor-v2')||localStorage.getItem('tavern-canvas-editor-v1');if(raw){const x=JSON.parse(raw);if(x.format==='tavern-canvas-project')applyProjectPayload(x,false);else state={...state,...x};$('#projectName').value=state.name;}}catch(e){$('#saveStatus').textContent='本地数据读取失败';}}
+function loadLocal(){try{const raw=localStorage.getItem('tavern-canvas-editor-v2')||localStorage.getItem('tavern-canvas-editor-v1');if(raw){const x=JSON.parse(raw);if(x.format==='tavern-canvas-project')applyProjectPayload(x,false);else{state={...state,...x};state.nodes=normalizeNodeMap(state.nodes);state.mobileNodes=normalizeNodeMap(state.mobileNodes||state.nodes);}$('#projectName').value=state.name;}}catch(e){$('#saveStatus').textContent='本地数据读取失败';}}
