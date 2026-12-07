@@ -7,3 +7,4 @@
 .placement-active .stage{cursor:crosshair!important}.placement-active .stage-hint{color:#c8d8bd}.asset-batch{min-height:90px!important}.asset-card .asset-actions{flex-wrap:wrap}.asset-card .asset-actions button{min-width:calc(50% - 4px)}
 
 @media(max-width:520px){.topbar{padding:0 6px}.brand-mark{display:none}.brand-name{font-size:10px}.topbar .btn{padding:6px 5px}.topbar .btn#exportThemeBtn{max-width:90px}.canvas-toolbar .tool-label{display:none}.canvas-toolbar .segmented button{padding:5px 7px;font-size:9px}.canvas-viewport{padding:10px}.left-panel .panel-content{width:min(220px,calc(100vw - 58px))}}
+.scope-chip{float:right;font-size:9px;font-weight:500;color:#a8b9a2;border:1px solid rgba(168,185,162,.28);border-radius:12px;padding:3px 7px}

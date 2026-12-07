@@ -147,9 +147,10 @@ impersonateButton:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f"
 continueButton:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0}
 };
 Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;});
-let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};
+let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),mobileNodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};
 let history=[],future=[],drag=null,latestBlob=null;
-function snapshot(){return JSON.stringify({name:state.name,theme:state.theme,nodes:state.nodes,assets:state.assets,decorations:state.decorations,selected:state.selected,extraCss:state.extraCss,backgroundUrl:state.backgroundUrl});}
+function activeNodes(){if(!state.mobileNodes)state.mobileNodes=structuredClone(state.nodes||DEFAULT_NODES);return state.device==="mobile"?state.mobileNodes:state.nodes;}
+function snapshot(){return JSON.stringify({name:state.name,theme:state.theme,nodes:state.nodes,mobileNodes:state.mobileNodes,assets:state.assets,decorations:state.decorations,selected:state.selected,extraCss:state.extraCss,backgroundUrl:state.backgroundUrl});}
 function pushHistory(){history.push(snapshot());if(history.length>40)history.shift();future=[];}
 function restoreSnapshot(raw){const x=JSON.parse(raw);Object.assign(state,x);renderAll();}
 function undo(){if(!history.length)return;future.push(snapshot());restoreSnapshot(history.pop());}
