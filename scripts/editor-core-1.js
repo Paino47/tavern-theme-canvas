@@ -13,6 +13,18 @@ userMessage:{label:"用户消息",icon:"▭",selector:'.mes[is_user="true"]',x:0
 aiAvatar:{label:"角色头像容器",icon:"◉",selector:'.mes[is_user="false"] .mesAvatarWrapper',x:0,y:0,width:46,height:46,category:"avatar",description:"官方消息头像容器"},
 userAvatar:{label:"用户头像容器",icon:"◉",selector:'.mes[is_user="true"] .mesAvatarWrapper',x:0,y:0,width:46,height:46,category:"avatar",description:"官方消息头像容器"},
 aiText:{label:"角色消息正文",icon:"¶",selector:'.mes[is_user="false"] .mes_text',x:0,y:0,width:680,height:90,category:"message",description:"官方消息正文容器"},
+aiHeading1:{label:"角色正文 · H1 标题",icon:"H1",selector:'.mes[is_user="false"] .mes_text h1',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H1 级标题；按身份选择器作用于所有同类消息"},
+aiHeading2:{label:"角色正文 · H2 标题",icon:"H2",selector:'.mes[is_user="false"] .mes_text h2',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H2 级标题；按身份选择器作用于所有同类消息"},
+aiHeading3:{label:"角色正文 · H3 标题",icon:"H3",selector:'.mes[is_user="false"] .mes_text h3',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H3 级标题；按身份选择器作用于所有同类消息"},
+aiHeading4:{label:"角色正文 · H4 标题",icon:"H4",selector:'.mes[is_user="false"] .mes_text h4',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H4 级标题；按身份选择器作用于所有同类消息"},
+aiHeading5:{label:"角色正文 · H5 标题",icon:"H5",selector:'.mes[is_user="false"] .mes_text h5',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H5 级标题；按身份选择器作用于所有同类消息"},
+aiHeading6:{label:"角色正文 · H6 标题",icon:"H6",selector:'.mes[is_user="false"] .mes_text h6',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H6 级标题；按身份选择器作用于所有同类消息"},
+userHeading1:{label:"用户正文 · H1 标题",icon:"H1",selector:'.mes[is_user="true"] .mes_text h1',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H1 级标题；按身份选择器作用于所有同类消息"},
+userHeading2:{label:"用户正文 · H2 标题",icon:"H2",selector:'.mes[is_user="true"] .mes_text h2',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H2 级标题；按身份选择器作用于所有同类消息"},
+userHeading3:{label:"用户正文 · H3 标题",icon:"H3",selector:'.mes[is_user="true"] .mes_text h3',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H3 级标题；按身份选择器作用于所有同类消息"},
+userHeading4:{label:"用户正文 · H4 标题",icon:"H4",selector:'.mes[is_user="true"] .mes_text h4',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H4 级标题；按身份选择器作用于所有同类消息"},
+userHeading5:{label:"用户正文 · H5 标题",icon:"H5",selector:'.mes[is_user="true"] .mes_text h5',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H5 级标题；按身份选择器作用于所有同类消息"},
+userHeading6:{label:"用户正文 · H6 标题",icon:"H6",selector:'.mes[is_user="true"] .mes_text h6',x:0,y:0,width:680,height:36,category:'message',description:"酒馆消息正文中的 H6 级标题；按身份选择器作用于所有同类消息"},
 userText:{label:"用户消息正文",icon:"¶",selector:'.mes[is_user="true"] .mes_text',x:0,y:0,width:610,height:55,category:"message",description:"官方消息正文容器"},
 composer:{label:"消息输入表单",icon:"▱",selector:"#send_form",x:0,y:0,width:740,height:58,category:"input",description:"官方发送表单容器"},
 composerTools:{label:"输入栏左侧工具",icon:"✣",selector:"#leftSendForm",x:0,y:0,width:90,height:34,category:"icon",description:"官方输入栏左侧工具容器"},
@@ -86,6 +98,18 @@ userMessage:{dx:0,dy:0,width:650,height:115,bg:"rgba(220,228,215,.86)",color:"#3
 aiAvatar:{dx:0,dy:0,width:46,height:46,bg:"#9ba98d",color:"#ffffff",radius:50,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
 userAvatar:{dx:0,dy:0,width:46,height:46,bg:"#bc927b",color:"#ffffff",radius:50,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
 aiText:{dx:0,dy:0,width:680,height:90,bg:"transparent",color:"#384139",radius:0,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
+aiHeading1:{dx:0,dy:0,width:680,height:38,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+aiHeading2:{dx:0,dy:0,width:680,height:34,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+aiHeading3:{dx:0,dy:0,width:680,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+aiHeading4:{dx:0,dy:0,width:680,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+aiHeading5:{dx:0,dy:0,width:680,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+aiHeading6:{dx:0,dy:0,width:680,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+userHeading1:{dx:0,dy:0,width:610,height:38,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+userHeading2:{dx:0,dy:0,width:610,height:34,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+userHeading3:{dx:0,dy:0,width:610,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+userHeading4:{dx:0,dy:0,width:610,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+userHeading5:{dx:0,dy:0,width:610,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
+userHeading6:{dx:0,dy:0,width:610,height:30,bg:"transparent",color:"inherit",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0,fontSize:0,fontFamily:"inherit",fontWeight:"inherit",lineHeight:"normal",letterSpacing:0,textAlign:"inherit"},
 userText:{dx:0,dy:0,width:610,height:55,bg:"transparent",color:"#384139",radius:0,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
 composer:{dx:0,dy:0,width:740,height:58,bg:"rgba(249,248,241,.96)",color:"#495747",radius:13,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
 composerTools:{dx:0,dy:0,width:90,height:34,bg:"transparent",color:"#84927d",radius:6,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:0,rotate:0,visible:true,zIndex:0},
@@ -146,10 +170,11 @@ requestStop:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radiu
 impersonateButton:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
 continueButton:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0}
 };
-Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;});
+Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;node.fontSize??=0;node.fontFamily??="inherit";node.fontWeight??="inherit";node.lineHeight??="normal";node.letterSpacing??=0;node.textAlign??="inherit";});
 let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),mobileNodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};
 let history=[],future=[],drag=null,latestBlob=null;
-function activeNodes(){if(!state.mobileNodes)state.mobileNodes=structuredClone(state.nodes||DEFAULT_NODES);return state.device==="mobile"?state.mobileNodes:state.nodes;}
+function normalizeNodeMap(saved){return Object.fromEntries(Object.entries(DEFAULT_NODES).map(([id,base])=>[id,{...base,...(saved?.[id]||{})}]));}
+function activeNodes(){state.nodes=normalizeNodeMap(state.nodes);state.mobileNodes=normalizeNodeMap(state.mobileNodes||state.nodes);return state.device==="mobile"?state.mobileNodes:state.nodes;}
 function snapshot(){return JSON.stringify({name:state.name,theme:state.theme,nodes:state.nodes,mobileNodes:state.mobileNodes,assets:state.assets,decorations:state.decorations,selected:state.selected,extraCss:state.extraCss,backgroundUrl:state.backgroundUrl});}
 function pushHistory(){history.push(snapshot());if(history.length>40)history.shift();future=[];}
 function restoreSnapshot(raw){const x=JSON.parse(raw);Object.assign(state,x);renderAll();}
