@@ -11,4 +11,5 @@ function mountTavernPreview(){
  stageRoot.appendChild(style);
  const template=document.createElement('template');template.innerHTML=markup;stageRoot.appendChild(template.content.cloneNode(true));
  host.innerHTML='';
+ stageRoot.addEventListener('click',event=>{const toggle=event.target.closest('.drawer-toggle');if(!toggle)return;const drawer=toggle.closest('#top-settings-holder > .drawer');const panel=drawer?.querySelector(':scope > .drawer-content');if(!panel)return;const wasOpen=panel.classList.contains('openDrawer');stageRoot.querySelectorAll('#top-settings-holder > .drawer > .drawer-content').forEach(item=>{item.classList.remove('openDrawer');item.classList.add('closedDrawer');});if(!wasOpen){panel.classList.remove('closedDrawer');panel.classList.add('openDrawer');}});
 }
