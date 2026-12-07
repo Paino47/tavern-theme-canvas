@@ -32,6 +32,8 @@ const buildStart=script.indexOf('function buildTheme(){'),buildEnd=script.indexO
 for(const token of ['tavern-canvas-project','projectPayload','applyProjectPayload','validHttpUrl'])if(!script.includes(token))throw new Error(`缺少工程功能：${token}`);
 for(const token of ['id="avatar_style"','id="chat_display"','id="media_display"','id="toastr_position"'])if(!script.includes(token))throw new Error(`缺少主题字段：${token}`);
 if(!preview.includes('aiMessage:')||!preview.includes('userMessage:')||!preview.includes('messageActionTranslate:'))throw new Error('Preview must map official message template nodes for selection and editing');
+if((chatFixture.match(/class="mes(?: last_mes)?"/g)||[]).length!==2||!chatFixture.includes('is_user="true"')||!chatFixture.includes('is_user="false"'))throw new Error('Chat fixture must contain both user and assistant messages built from the official message template');
+for(const token of ['mesAvatarWrapper','mes_block','ch_name','mes_buttons','mes_text','mes_edit_buttons','swipeRightBlock'])if(!officialMessage.includes(token)||!chatFixture.includes(token))throw new Error('Official message template fixture is missing a required layout region: '+token);
 if(!preview.includes('style.css')||!preview.includes('mobile-styles.css'))throw new Error('Preview must load the pinned official SillyTavern stylesheets');
 if(/#chat\\.mes\\{display:flex|#chat \\.mes\\{display:flex|#chat \\.mesAvatarWrapper\\{width:|#chat \\.mes_block\\{flex:1/.test(preview))throw new Error('Preview still overrides core SillyTavern message layout rules');
 if(!html.includes('<!-- TAVERN_OFFICIAL_TOP_SETTINGS -->')||!html.includes('<!-- TAVERN_OFFICIAL_SHELD -->'))throw new Error('Build template is missing official DOM insertion slots');
