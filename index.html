@@ -14,7 +14,9 @@
     <div class="brand"><div class="brand-mark">▧</div><div><div class="brand-name">酒馆美化画布</div><div class="brand-sub">SILLYTAVERN THEME WORKSPACE</div></div></div>
     <input id="projectName" class="project-name" value="未命名主题" aria-label="主题名称">
     <div class="top-spacer"></div>
-    <div class="status" id="saveStatus">本地自动保存</div>
+    <label class="autosave-control"><input type="checkbox" id="autoSaveToggle" checked> 自动保存</label>
+    <div class="status" id="saveStatus">已自动保存到本机</div>
+    <button class="btn ghost small" id="resetEditorBtn" title="清除当前定义和本地缓存，恢复默认界面">重置画布</button>
     <button class="btn ghost small" id="importProjectBtn" title="打开画布工程">打开工程</button>
     <button class="btn ghost small" id="exportProjectBtn" title="保存可继续编辑的工程">保存工程</button>
     <button class="btn ghost small" id="importThemeBtn">导入主题</button>
