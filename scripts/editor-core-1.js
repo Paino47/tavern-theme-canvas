@@ -22,7 +22,22 @@ aiName:{label:"角色消息名称栏",icon:"Aa",selector:'.mes[is_user="false"] 
 userName:{label:"用户消息名称栏",icon:"Aa",selector:'.mes[is_user="true"] .ch_name',x:0,y:0,width:610,height:32,category:"message",description:"官方用户消息名称与时间戳容器"},
 messageActions:{label:"消息操作区",icon:"⋯",selector:'.mes[is_user="false"] .mes_buttons',x:0,y:0,width:90,height:32,category:"icon",description:"官方消息操作按钮容器"},
 composerRightTools:{label:"输入栏右侧工具",icon:"✣",selector:"#rightSendForm",x:0,y:0,width:100,height:36,category:"icon",description:"官方输入栏右侧工具容器"},
-optionsButton:{label:"输入选项按钮",icon:"☰",selector:"#options_button",x:0,y:0,width:36,height:36,category:"icon",description:"官方输入栏选项菜单按钮"}
+optionsButton:{label:"输入选项按钮",icon:"☰",selector:"#options_button",x:0,y:0,width:36,height:36,category:"icon",description:"官方输入栏选项菜单按钮"},
+topSettingsHolder:{label:"顶部工具入口栏",icon:"▤",selector:"#top-settings-holder",x:0,y:0,width:980,height:40,category:"layout",description:"官方九个抽屉入口的容器；#top-bar 在该版本中为空"},
+navApiConnections:{label:"API 连接入口",icon:"⌁",selector:"#API-status-top",x:0,y:0,width:36,height:36,category:"icon",description:"官方 API Connections 抽屉入口"},
+apiConnectionsPanel:{label:"API 连接抽屉",icon:"⌁",selector:"#rm_api_block",x:0,y:40,width:250,height:500,category:"panel",description:"官方 API 连接设置抽屉内容容器"},
+navFormatting:{label:"格式化入口",icon:"Aa",selector:"#advanced-formatting-button .drawer-icon",x:0,y:0,width:36,height:36,category:"icon",description:"官方 AI Response Formatting 抽屉入口"},
+formattingPanel:{label:"格式化抽屉",icon:"Aa",selector:"#AdvancedFormatting",x:0,y:40,width:250,height:500,category:"panel",description:"官方 AI 格式化抽屉内容容器"},
+navWorldInfo:{label:"世界书入口",icon:"▤",selector:"#WIDrawerIcon",x:0,y:0,width:36,height:36,category:"icon",description:"官方 World Info 抽屉入口"},
+worldInfoPanel:{label:"世界书抽屉",icon:"▤",selector:"#WorldInfo",x:0,y:40,width:250,height:500,category:"panel",description:"官方 World Info 抽屉内容容器"},
+navUserSettings:{label:"用户设置入口",icon:"⚙",selector:"#user-settings-button .drawer-icon",x:0,y:0,width:36,height:36,category:"icon",description:"官方 User Settings 抽屉入口"},
+userSettingsPanel:{label:"用户设置抽屉",icon:"⚙",selector:"#user-settings-block",x:0,y:40,width:250,height:500,category:"panel",description:"官方 User Settings 抽屉内容容器"},
+navBackgrounds:{label:"背景入口",icon:"▧",selector:"#backgrounds-drawer-toggle",x:0,y:0,width:36,height:36,category:"icon",description:"官方 Change Background Image 抽屉入口"},
+backgroundsPanel:{label:"背景抽屉",icon:"▧",selector:"#Backgrounds",x:0,y:40,width:250,height:500,category:"panel",description:"官方 Backgrounds 抽屉内容容器"},
+navExtensions:{label:"扩展入口",icon:"▦",selector:"#extensions-settings-button .drawer-icon",x:0,y:0,width:36,height:36,category:"icon",description:"官方 Extensions 抽屉入口"},
+extensionsPanel:{label:"扩展抽屉",icon:"▦",selector:"#rm_extensions_block",x:0,y:40,width:250,height:500,category:"panel",description:"官方 Extensions 抽屉内容容器"},
+navPersona:{label:"Persona 入口",icon:"☺",selector:"#persona-management-button .drawer-icon",x:0,y:0,width:36,height:36,category:"icon",description:"官方 Persona Management 抽屉入口"},
+personaPanel:{label:"Persona 抽屉",icon:"☺",selector:"#PersonaManagement",x:0,y:40,width:250,height:500,category:"panel",description:"官方 Persona Management 抽屉内容容器"}
 };
 const DEFAULT_NODES={
 topbar:{dx:0,dy:0,width:980,height:40,bg:"rgba(247,246,238,.94)",color:"#53624f",radius:0,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
@@ -46,7 +61,22 @@ aiName:{dx:0,dy:0,width:680,height:32,bg:"transparent",color:"#81907b",radius:0,
 userName:{dx:0,dy:0,width:610,height:32,bg:"transparent",color:"#81907b",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
 messageActions:{dx:0,dy:0,width:90,height:32,bg:"transparent",color:"#81907b",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
 composerRightTools:{dx:0,dy:0,width:100,height:36,bg:"transparent",color:"#84927d",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
-optionsButton:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#84927d",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0}
+optionsButton:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#84927d",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+topSettingsHolder:{dx:0,dy:0,width:980,height:40,bg:"transparent",color:"#53624f",radius:0,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+navApiConnections:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#536a55",radius:8,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+apiConnectionsPanel:{dx:0,dy:0,width:250,height:500,bg:"rgba(247,246,238,.96)",color:"#566553",radius:10,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
+navFormatting:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#536a55",radius:8,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+formattingPanel:{dx:0,dy:0,width:250,height:500,bg:"rgba(247,246,238,.96)",color:"#566553",radius:10,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
+navWorldInfo:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#536a55",radius:8,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+worldInfoPanel:{dx:0,dy:0,width:250,height:500,bg:"rgba(247,246,238,.96)",color:"#566553",radius:10,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
+navUserSettings:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#536a55",radius:8,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+userSettingsPanel:{dx:0,dy:0,width:250,height:500,bg:"rgba(247,246,238,.96)",color:"#566553",radius:10,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
+navBackgrounds:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#536a55",radius:8,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+backgroundsPanel:{dx:0,dy:0,width:250,height:500,bg:"rgba(247,246,238,.96)",color:"#566553",radius:10,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
+navExtensions:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#536a55",radius:8,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+extensionsPanel:{dx:0,dy:0,width:250,height:500,bg:"rgba(247,246,238,.96)",color:"#566553",radius:10,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
+navPersona:{dx:0,dy:0,width:36,height:36,bg:"transparent",color:"#536a55",radius:8,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+personaPanel:{dx:0,dy:0,width:250,height:500,bg:"rgba(247,246,238,.96)",color:"#566553",radius:10,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0}
 };
 Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;});
 let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};
