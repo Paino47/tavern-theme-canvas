@@ -26,3 +26,4 @@ const buildStart=script.indexOf('function buildTheme(){'),buildEnd=script.indexO
 for(const token of ['tavern-canvas-project','projectPayload','applyProjectPayload','validHttpUrl'])if(!script.includes(token))throw new Error(`缺少工程功能：${token}`);
 for(const token of ['id="avatar_style"','id="chat_display"','id="media_display"','id="toastr_position"'])if(!script.includes(token))throw new Error(`缺少主题字段：${token}`);
 console.log(`Build check passed: JS syntax, ${Object.keys(meta).length} verified SillyTavern DOM components, all nine toolbar entries, native theme JSON, safe CSS export, and project/theme separation.`);
+
