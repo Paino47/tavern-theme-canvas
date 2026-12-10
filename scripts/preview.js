@@ -23,6 +23,7 @@ const TAVERN_PREVIEW_STYLES=[
 ];
 let stageRoot=null;
 let suppressNextToolbarClick=false;
+function setPreviewVar(name,value){const stage=document.querySelector('#stage');if(stage)stage.style.setProperty(name,value);if(stageRoot?.documentElement)stageRoot.documentElement.style.setProperty(name,value);}
 function mountTavernPreview(){
  const host=document.querySelector('#stage');
  if(!host)return;
