@@ -83,7 +83,11 @@ scriptPause:{label:"脚本暂停",icon:"Ⅱ",selector:"#stscript_pause",x:0,y:0,
 scriptStop:{label:"脚本停止",icon:"■",selector:"#stscript_stop",x:0,y:0,width:26,height:26,category:"icon",description:"官方 SillyTavern DOM 节点"},
 requestStop:{label:"中止生成",icon:"■",selector:"#mes_stop",x:0,y:0,width:26,height:26,category:"icon",description:"官方 SillyTavern DOM 节点"},
 impersonateButton:{label:"代写消息",icon:"#",selector:"#mes_impersonate",x:0,y:0,width:26,height:26,category:"icon",description:"官方 SillyTavern DOM 节点"},
-continueButton:{label:"继续回复",icon:"→",selector:"#mes_continue",x:0,y:0,width:26,height:26,category:"icon",description:"官方 SillyTavern DOM 节点"}
+continueButton:{label:"继续回复",icon:"→",selector:"#mes_continue",x:0,y:0,width:26,height:26,category:"icon",description:"官方 SillyTavern DOM 节点"},
+popupContextMenu:{label:"角色右键菜单",icon:"☷",selector:"#character_context_menu",x:0,y:0,width:180,height:150,category:"overlay",description:"官方角色上下文菜单结构；仅提供静态主题预览"},
+popupExportFormat:{label:"图片导出格式菜单",icon:"▤",selector:"#export_format_popup",x:0,y:0,width:130,height:90,category:"overlay",description:"官方 PNG / JSON 导出格式菜单；仅提供静态主题预览"},
+popupDialogue:{label:"原生确认对话框",icon:"□",selector:"#dialogue_popup",x:0,y:0,width:360,height:150,category:"overlay",description:"官方 shadow_popup / dialogue_popup 结构；仅提供静态主题预览"},
+popupStandard:{label:"标准弹窗",icon:"▣",selector:".popup-preview-dialog",x:0,y:0,width:480,height:260,category:"overlay",description:"从官方 popup_template 克隆的标准 dialog；仅提供静态主题预览"}
 };
 const DEFAULT_NODES={
 topbar:{dx:0,dy:0,width:980,height:40,bg:"rgba(247,246,238,.94)",color:"#53624f",radius:0,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
@@ -168,7 +172,11 @@ scriptPause:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radiu
 scriptStop:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
 requestStop:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
 impersonateButton:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
-continueButton:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0}
+continueButton:{dx:0,dy:0,width:26,height:26,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
+popupContextMenu:{dx:0,dy:0,width:180,height:150,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupExportFormat:{dx:0,dy:0,width:130,height:90,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupDialogue:{dx:0,dy:0,width:360,height:150,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupStandard:{dx:0,dy:0,width:480,height:260,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501}
 };
 Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;node.fontSize??=0;node.fontFamily??="inherit";node.fontWeight??="inherit";node.lineHeight??="normal";node.letterSpacing??=0;node.textAlign??="inherit";});
 let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),mobileNodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};
