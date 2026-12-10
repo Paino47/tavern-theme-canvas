@@ -6,8 +6,14 @@ const script=files.map(name=>{const src=`./scripts/${name}`;if(!html.includes(`s
 new Function(script);
 const css=readFileSync(resolve(process.cwd(),'styles.css'),'utf8');
 if(!script.includes('TAVERN_PREVIEW_COMMIT="82b64a45c34facbc98ff4b9f33c067d3ccab6a17"'))throw new Error('预览未锁定官方 SillyTavern release commit');
-if(!script.includes('attachShadow'))throw new Error('官方预览未隔离在 Shadow DOM');
+if(!script.includes("document.createElement('iframe')")||!script.includes('contentDocument'))throw new Error('官方预览未使用独立 iframe 视口');
+if(!script.includes('function setPreviewVar(name,value)')||!script.includes('stageRoot.documentElement.style.setProperty(name,value)')||!script.includes('setPreviewVar(variable,key===\'chat_width\''))throw new Error('主题变量未同步到原生预览文档');
+if(script.includes('attachShadow'))throw new Error('旧 Shadow DOM 预览实现未清理');
+if(!script.includes('viewport-fit=cover')||!script.includes('stageRoot?.defaultView?.addEventListener(\'pointermove\'' )||!script.includes('stageRoot?.defaultView?.addEventListener(\'pointerup\''))throw new Error('iframe 预览缺少真实视口或内部拖拽事件');
+for(const asset of ['webfonts/NotoSans/stylesheet.css','webfonts/NotoSansMono/stylesheet.css','css/fontawesome.min.css','css/solid.min.css','css/brands.min.css','css/bright.min.css','style.css','css/st-tailwind.css','css/mobile-styles.css'])if(!script.includes(asset))throw new Error('预览缺少官方样式资源：'+asset);
+if(/#top-settings-holder\s*\.drawer-icon:before|#leftNavDrawerIcon:before|#API-status-top:before/.test(script))throw new Error('预览不得用手工字符伪装酒馆原生图标');
 if(!html.includes('href="./styles.css"'))throw new Error('HTML 未加载样式表');if(!/<div id="top-bar"[^>]*>\s*<\/div>/.test(html))throw new Error('此版本的 #top-bar 应保持为空容器');if((html.match(/class="drawer(?:\s|")/g)||[]).length!==9)throw new Error('预览必须包含官方九个顶层抽屉入口');if(!script.includes("stageRoot.addEventListener('click'"))throw new Error('预览缺少抽屉开合交互');
+if(!script.includes(".openDrawer:not(.pinnedOpen)")||!script.includes(".openIcon:not(.drawerPinnedOpen)")||!script.includes("icon?.classList.add('openIcon')"))throw new Error('原生抽屉图标与面板状态未同步');
 const getConst=(name,next)=>{const start=script.indexOf(`const ${name}=`);if(start<0)throw new Error(`缺少常量：${name}`);const end=script.indexOf(next,start);if(end<0)throw new Error(`无法定位常量：${name}`);return new Function(`${script.slice(start,end).trim().replace(/;$/,'')};return ${name};`)();};
 const meta=getConst('NODE_META','\nconst DEFAULT_NODES=');
 const nodes=getConst('DEFAULT_NODES','\nObject.values(DEFAULT_NODES)');
