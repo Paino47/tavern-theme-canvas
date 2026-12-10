@@ -112,19 +112,163 @@
 </div>
             <div id="sheld" class="stage-node" data-node="chatShell">
               <div id="sheldheader" class="fa-solid fa-grip drag-grabber"></div>
-              <div id="chat" class="stage-node" data-node="chatArea">
-                <div class="mes" mesid="1" ch_name="Character" is_user="false" is_system="false" data-node="aiMessage">
-                  <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
-                  <div class="mesAvatarWrapper stage-node" data-node="aiAvatar"><div class="avatar stage-node" data-node="avatarImage"><img class="avatar-img stage-node" data-node="avatarImg" src="" alt=""></div><div class="mesIDDisplay stage-node" data-node="avatarMessageId"></div><div class="mes_timer stage-node" data-node="avatarTimer"></div><div class="tokenCounterDisplay stage-node" data-node="avatarTokenCount"></div></div><div class="swipe_left fa-solid fa-chevron-left stage-node" data-node="messageSwipeLeft"></div>
-                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween stage-node" data-node="aiName"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">Character</span><small class="timestamp">14:32</small></div></div><div class="mes_buttons stage-node" data-node="messageActions"><div class="mes_button extraMesButtonsHint fa-solid fa-ellipsis" title="Message Actions"></div><div class="extraMesButtons"><div class="mes_button mes_translate fa-solid fa-language" data-node="messageActionTranslate" title="Translate message"></div><div class="mes_button sd_message_gen fa-solid fa-paintbrush" data-node="messageActionImage" title="Generate Image"></div><div class="mes_button mes_narrate fa-solid fa-bullhorn" data-node="messageActionNarrate" title="Narrate"></div><div class="mes_button mes_prompt fa-solid fa-square-poll-horizontal" data-node="messageActionPrompt" title="Prompt"></div><div class="mes_button mes_hide fa-solid fa-eye" data-node="messageActionHide" title="Exclude message from prompts"></div><div class="mes_button mes_unhide fa-solid fa-eye-slash" data-node="messageActionUnhide" title="Include message in prompts"></div><div class="mes_button mes_media_gallery fa-solid fa-photo-film" data-node="messageActionGallery" title="Media gallery"></div><div class="mes_button mes_media_list fa-solid fa-table-cells-large" data-node="messageActionList" title="Media list"></div><div class="mes_button mes_embed fa-solid fa-paperclip" data-node="messageActionEmbed" title="Embed file or image"></div><div class="mes_button mes_swipe_picker fa-solid fa-bookmark" data-node="messageActionSwipe" title="Swipe history"></div><div class="mes_button mes_create_bookmark fa-solid fa-flag-checkered" data-node="messageActionBookmark" title="Create checkpoint"></div><div class="mes_button mes_create_branch fa-solid fa-code-branch" data-node="messageActionBranch" title="Create branch"></div><div class="mes_button mes_copy fa-solid fa-copy" data-node="messageActionCopy" title="Copy"></div></div><div class="mes_button mes_bookmark fa-solid fa-flag" data-node="messageActionCheckpoint" title="Checkpoint"></div><div class="mes_button mes_edit fa-solid fa-pencil" data-node="messageActionEdit" title="Edit"></div></div><div class="mes_edit_buttons"><div class="mes_edit_done menu_button fa-solid fa-check" data-node="messageEditDone" title="Confirm"></div><div class="mes_edit_copy menu_button fa-solid fa-copy" data-node="messageEditCopy" title="Copy this message"></div><div class="mes_edit_add_reasoning menu_button fa-solid fa-lightbulb" data-node="messageEditReasoning" title="Add a reasoning block"></div><div class="mes_edit_delete menu_button fa-solid fa-trash-can" data-node="messageEditDelete" title="Delete this message"></div><div class="mes_edit_up menu_button fa-solid fa-chevron-up" data-node="messageEditUp" title="Move message up"></div><div class="mes_edit_down menu_button fa-solid fa-chevron-down" data-node="messageEditDown" title="Move message down"></div><div class="mes_edit_cancel menu_button fa-solid fa-xmark" data-node="messageEditCancel" title="Cancel"></div></div></div><div class="mes_text stage-node" data-node="aiText"><h1 data-node="aiHeading1">场景标题 H1</h1><h2 data-node="aiHeading2">章节标题 H2</h2><h3 data-node="aiHeading3">段落标题 H3</h3><h4 data-node="aiHeading4">小节标题 H4</h4><h5 data-node="aiHeading5">细分标题 H5</h5><h6 data-node="aiHeading6">注记标题 H6</h6><p>窗外的光线缓慢移动，落在桌沿与摊开的书页之间。他抬眼看向你，像是早已等候多时。</p></div></div>
+              <div id="chat" class="stage-node" data-node="chatArea"><div class="mes" mesid="1" ch_name="Character" is_user="false" is_system="false" bookmark_link="" data-node="aiMessage">
+                <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
+                <div class="mesAvatarWrapper stage-node" data-node="aiAvatar">
+                    <div class="avatar stage-node" data-node="avatarImage">
+                        <img class="avatar-img stage-node" data-node="avatarImg" src="" alt="">
+                    </div>
+                    <div class="mesIDDisplay stage-node" data-node="avatarMessageId"></div>
+                    <div class="mes_timer stage-node" data-node="avatarTimer"></div>
+                    <div class="tokenCounterDisplay stage-node" data-node="avatarTokenCount"></div>
                 </div>
-                <div class="mes" mesid="2" ch_name="You" is_user="true" is_system="false" data-node="userMessage">
-                  <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
-                  <div class="mesAvatarWrapper stage-node" data-node="userAvatar"><div class="avatar stage-node" data-node="avatarImage"><img class="avatar-img stage-node" data-node="avatarImg" src="" alt=""></div><div class="mesIDDisplay stage-node" data-node="avatarMessageId"></div><div class="mes_timer stage-node" data-node="avatarTimer"></div><div class="tokenCounterDisplay stage-node" data-node="avatarTokenCount"></div></div><div class="swipe_left fa-solid fa-chevron-left stage-node" data-node="messageSwipeLeft"></div>
-                  <div class="mes_block"><div class="ch_name flex-container justifySpaceBetween stage-node" data-node="userName"><div class="flex-container flex1 alignitemscenter"><div class="flex-container alignItemsBaseline"><span class="name_text">You</span><small class="timestamp">14:33</small></div></div><div class="mes_buttons stage-node"><div class="mes_button extraMesButtonsHint fa-solid fa-ellipsis" title="Message Actions"></div><div class="extraMesButtons"><div class="mes_button mes_translate fa-solid fa-language" data-node="messageActionTranslate" title="Translate message"></div><div class="mes_button sd_message_gen fa-solid fa-paintbrush" data-node="messageActionImage" title="Generate Image"></div><div class="mes_button mes_narrate fa-solid fa-bullhorn" data-node="messageActionNarrate" title="Narrate"></div><div class="mes_button mes_prompt fa-solid fa-square-poll-horizontal" data-node="messageActionPrompt" title="Prompt"></div><div class="mes_button mes_hide fa-solid fa-eye" data-node="messageActionHide" title="Exclude message from prompts"></div><div class="mes_button mes_unhide fa-solid fa-eye-slash" data-node="messageActionUnhide" title="Include message in prompts"></div><div class="mes_button mes_media_gallery fa-solid fa-photo-film" data-node="messageActionGallery" title="Media gallery"></div><div class="mes_button mes_media_list fa-solid fa-table-cells-large" data-node="messageActionList" title="Media list"></div><div class="mes_button mes_embed fa-solid fa-paperclip" data-node="messageActionEmbed" title="Embed file or image"></div><div class="mes_button mes_swipe_picker fa-solid fa-bookmark" data-node="messageActionSwipe" title="Swipe history"></div><div class="mes_button mes_create_bookmark fa-solid fa-flag-checkered" data-node="messageActionBookmark" title="Create checkpoint"></div><div class="mes_button mes_create_branch fa-solid fa-code-branch" data-node="messageActionBranch" title="Create branch"></div><div class="mes_button mes_copy fa-solid fa-copy" data-node="messageActionCopy" title="Copy"></div></div><div class="mes_button mes_bookmark fa-solid fa-flag" data-node="messageActionCheckpoint" title="Checkpoint"></div><div class="mes_button mes_edit fa-solid fa-pencil" data-node="messageActionEdit" title="Edit"></div></div><div class="mes_edit_buttons"><div class="mes_edit_done menu_button fa-solid fa-check" data-node="messageEditDone" title="Confirm"></div><div class="mes_edit_copy menu_button fa-solid fa-copy" data-node="messageEditCopy" title="Copy this message"></div><div class="mes_edit_add_reasoning menu_button fa-solid fa-lightbulb" data-node="messageEditReasoning" title="Add a reasoning block"></div><div class="mes_edit_delete menu_button fa-solid fa-trash-can" data-node="messageEditDelete" title="Delete this message"></div><div class="mes_edit_up menu_button fa-solid fa-chevron-up" data-node="messageEditUp" title="Move message up"></div><div class="mes_edit_down menu_button fa-solid fa-chevron-down" data-node="messageEditDown" title="Move message down"></div><div class="mes_edit_cancel menu_button fa-solid fa-xmark" data-node="messageEditCancel" title="Cancel"></div></div></div><div class="mes_text stage-node" data-node="userText"><h1 data-node="userHeading1">用户标题 H1</h1><h2 data-node="userHeading2">用户章节 H2</h2><h3 data-node="userHeading3">用户小节 H3</h3><h4 data-node="userHeading4">用户细节 H4</h4><h5 data-node="userHeading5">用户注记 H5</h5><h6 data-node="userHeading6">用户辅助 H6</h6><p>我想试试新的界面美化。</p></div></div>
+                <div class="swipe_left fa-solid fa-chevron-left stage-node" data-node="messageSwipeLeft"></div>
+                <div class="mes_block">
+                    <div class="ch_name flex-container justifySpaceBetween stage-node" data-node="aiName">
+                        <div class="flex-container flex1 alignitemscenter">
+                            <div class="flex-container alignItemsBaseline">
+                                <span class="name_text">Character</span>
+                                <i class="mes_ghost fa-solid fa-ghost" title="This message is invisible for the AI" data-i18n="[title]This message is invisible for the AI"></i>
+                                <small class="timestamp">14:32</small>
+                            </div>
+                        </div>
+                        <div class="mes_buttons stage-node" data-node="messageActions">
+                            <div title="Message Actions" class="mes_button extraMesButtonsHint fa-solid fa-ellipsis" data-i18n="[title]Message Actions"></div>
+                            <div class="extraMesButtons">
+                                <div title="Translate message" class="mes_button mes_translate stage-node fa-solid fa-language" data-node="messageActionTranslate" data-i18n="[title]Translate message"></div>
+                                <div title="Generate Image" class="mes_button sd_message_gen stage-node fa-solid fa-paintbrush" data-node="messageActionImage" data-i18n="[title]Generate Image"></div>
+                                <div title="Narrate" class="mes_button mes_narrate stage-node fa-solid fa-bullhorn" data-node="messageActionNarrate" data-i18n="[title]Narrate"></div>
+                                <div title="Prompt" class="mes_button mes_prompt stage-node fa-solid fa-square-poll-horizontal " data-node="messageActionPrompt" data-i18n="[title]Prompt" style="display: none;"></div>
+                                <div title="Exclude message from prompts" class="mes_button mes_hide stage-node fa-solid fa-eye" data-node="messageActionHide" data-i18n="[title]Exclude message from prompts"></div>
+                                <div title="Include message in prompts" class="mes_button mes_unhide stage-node fa-solid fa-eye-slash" data-node="messageActionUnhide" data-i18n="[title]Include message in prompts"></div>
+                                <div title="Toggle media display style" class="mes_button mes_media_gallery stage-node fa-solid fa-photo-film" data-node="messageActionGallery" data-i18n="[title]Toggle media display style"></div>
+                                <div title="Toggle media display style" class="mes_button mes_media_list stage-node fa-solid fa-table-cells-large" data-node="messageActionList" data-i18n="[title]Toggle media display style"></div>
+                                <div title="Embed file or image" class="mes_button mes_embed stage-node fa-solid fa-paperclip" data-node="messageActionEmbed" data-i18n="[title]Embed file or image"></div>
+                                <div title="Jump to swipe history" class="mes_button mes_swipe_picker stage-node fa-solid fa-bookmark" data-node="messageActionSwipe" data-i18n="[title]Jump to swipe history" style="display: none;"></div>
+                                <div title="Create checkpoint" class="mes_button mes_create_bookmark stage-node fa-regular fa-solid fa-flag-checkered" data-node="messageActionBookmark" data-i18n="[title]Create checkpoint"></div>
+                                <div title="Create branch" class="mes_button mes_create_branch stage-node fa-regular fa-code-branch" data-node="messageActionBranch" data-i18n="[title]Create Branch"></div>
+                                <div title="Copy" class="mes_button mes_copy stage-node fa-solid fa-copy " data-node="messageActionCopy" data-i18n="[title]Copy"></div>
+                            </div>
+                            <div data-tooltip="Click to open checkpoint chat&#10;Shift+Click to replace the existing checkpoint with a new one" class="mes_button mes_bookmark stage-node fa-solid fa-flag" data-node="messageActionCheckpoint" data-i18n="[data-tooltip]Open checkpoint chat&#10;Shift+Click to replace the existing checkpoint with a new one"></div>
+                            <div title="Edit" class="mes_button mes_edit stage-node fa-solid fa-pencil " data-node="messageActionEdit" data-i18n="[title]Edit"></div>
+                        </div>
+                        <div class="mes_edit_buttons">
+                            <div class="mes_edit_done menu_button stage-node  fa-solid fa-check" data-node="messageEditDone" title="Confirm" data-i18n="[title]Confirm"></div>
+                            <div class="mes_edit_copy menu_button stage-node  fa-solid fa-copy" data-node="messageEditCopy" title="Copy this message" data-i18n="[title]Copy this message"></div>
+                            <div class="mes_edit_add_reasoning menu_button stage-node fa-solid fa-lightbulb" data-node="messageEditReasoning" title="Add a reasoning block" data-i18n="[title]Add a reasoning block"></div>
+                            <div class="mes_edit_delete menu_button stage-node  fa-solid fa-trash-can" data-node="messageEditDelete" title="Delete this message" data-i18n="[title]Delete this message"></div>
+                            <div class="mes_edit_up menu_button stage-node  fa-solid fa-chevron-up " data-node="messageEditUp" title="Move message up" data-i18n="[title]Move message up"></div>
+                            <div class="mes_edit_down menu_button stage-node  fa-solid fa-chevron-down" data-node="messageEditDown" title="Move message down" data-i18n="[title]Move message down"></div>
+                            <div class="mes_edit_cancel menu_button stage-node  fa-solid fa-xmark" data-node="messageEditCancel" title="Cancel" data-i18n="[title]Cancel"></div>
+                        </div>
+                    </div>
+                    <details class="mes_reasoning_details">
+                        <summary class="mes_reasoning_summary flex-container">
+                            <div class="mes_reasoning_header_block flex-container">
+                                <div class="mes_reasoning_header flex-container">
+                                    <span class="mes_reasoning_header_title" data-i18n="Thought for some time">Thought for some time</span>
+                                    <div class="mes_reasoning_arrow fa-solid fa-chevron-up"></div>
+                                </div>
+                            </div>
+                            <div class="mes_reasoning_actions flex-container">
+                                <div class="mes_reasoning_edit_done menu_button edit_button fa-solid fa-check" title="Confirm" data-i18n="[title]Confirm Edit"></div>
+                                <div class="mes_reasoning_delete menu_button edit_button fa-solid fa-trash-can" title="Remove reasoning" data-i18n="[title]Remove reasoning"></div>
+                                <div class="mes_reasoning_edit_cancel menu_button edit_button fa-solid fa-xmark" title="Cancel edit" data-i18n="[title]Cancel edit"></div>
+                                <div class="mes_reasoning_close_all mes_button fa-solid fa-minimize" title="Collapse all reasoning blocks" data-i18n="[title]Collapse all reasoning blocks"></div>
+                                <div class="mes_reasoning_copy mes_button fa-solid fa-copy" title="Copy reasoning" data-i18n="[title]Copy reasoning"></div>
+                                <div class="mes_reasoning_edit mes_button fa-solid fa-pencil" title="Edit reasoning" data-i18n="[title]Edit reasoning"></div>
+                            </div>
+                        </summary>
+                        <div class="mes_reasoning"></div>
+                    </details>
+                    <div class="mes_text stage-node" data-node="aiText"><h1 data-node="aiHeading1">场景标题 H1</h1><h2 data-node="aiHeading2">章节标题 H2</h2><h3 data-node="aiHeading3">段落标题 H3</h3><h4 data-node="aiHeading4">小节标题 H4</h4><h5 data-node="aiHeading5">细分标题 H5</h5><h6 data-node="aiHeading6">注记标题 H6</h6><p>窗外的光线缓慢移动，落在桌沿与摊开的书页之间。他抬眼看向你，像是早已等候多时。</p></div>
+                    <div class="mes_media_wrapper"></div>
+                    <div class="mes_file_wrapper"></div>
+                    <div class="mes_bias"></div>
                 </div>
-                <div class="mes stage-node" mesid="3" ch_name="Character" is_user="false" is_system="false" data-node="aiMessage"><div class="mesAvatarWrapper stage-node" data-node="aiAvatar"><div class="avatar stage-node" data-node="avatarImage"><img class="avatar-img stage-node" data-node="avatarImg" src="" alt=""></div></div><div class="mes_block"><div class="ch_name stage-node" data-node="aiName"><span class="name_text">Character</span><small class="timestamp">14:34</small></div><div class="mes_text stage-node" data-node="aiText"><h1 data-node="aiHeading1">场景标题 H1</h1><h2 data-node="aiHeading2">章节标题 H2</h2><h3 data-node="aiHeading3">段落标题 H3</h3><h4 data-node="aiHeading4">小节标题 H4</h4><h5 data-node="aiHeading5">细分标题 H5</h5><h6 data-node="aiHeading6">注记标题 H6</h6><p>那么，就从这里开始吧。</p></div></div></div>
-              </div>
+                <div class="flex-container swipeRightBlock flexFlowColumn flexNoGap">
+                    <div class="swipe_right fa-solid fa-chevron-right"></div>
+                    <div class="swipes-counter"></div>
+                </div>
+            </div><div class="mes last_mes" mesid="2" ch_name="You" is_user="true" is_system="false" bookmark_link="" data-node="userMessage">
+                <div class="for_checkbox"></div><input type="checkbox" class="del_checkbox">
+                <div class="mesAvatarWrapper stage-node" data-node="userAvatar">
+                    <div class="avatar stage-node" data-node="avatarImage">
+                        <img class="avatar-img stage-node" data-node="avatarImg" src="" alt="">
+                    </div>
+                    <div class="mesIDDisplay stage-node" data-node="avatarMessageId"></div>
+                    <div class="mes_timer stage-node" data-node="avatarTimer"></div>
+                    <div class="tokenCounterDisplay stage-node" data-node="avatarTokenCount"></div>
+                </div>
+                <div class="swipe_left fa-solid fa-chevron-left stage-node" data-node="messageSwipeLeft"></div>
+                <div class="mes_block">
+                    <div class="ch_name flex-container justifySpaceBetween stage-node" data-node="userName">
+                        <div class="flex-container flex1 alignitemscenter">
+                            <div class="flex-container alignItemsBaseline">
+                                <span class="name_text">You</span>
+                                <i class="mes_ghost fa-solid fa-ghost" title="This message is invisible for the AI" data-i18n="[title]This message is invisible for the AI"></i>
+                                <small class="timestamp">14:33</small>
+                            </div>
+                        </div>
+                        <div class="mes_buttons stage-node" data-node="messageActions">
+                            <div title="Message Actions" class="mes_button extraMesButtonsHint fa-solid fa-ellipsis" data-i18n="[title]Message Actions"></div>
+                            <div class="extraMesButtons">
+                                <div title="Translate message" class="mes_button mes_translate stage-node fa-solid fa-language" data-node="messageActionTranslate" data-i18n="[title]Translate message"></div>
+                                <div title="Generate Image" class="mes_button sd_message_gen stage-node fa-solid fa-paintbrush" data-node="messageActionImage" data-i18n="[title]Generate Image"></div>
+                                <div title="Narrate" class="mes_button mes_narrate stage-node fa-solid fa-bullhorn" data-node="messageActionNarrate" data-i18n="[title]Narrate"></div>
+                                <div title="Prompt" class="mes_button mes_prompt stage-node fa-solid fa-square-poll-horizontal " data-node="messageActionPrompt" data-i18n="[title]Prompt" style="display: none;"></div>
+                                <div title="Exclude message from prompts" class="mes_button mes_hide stage-node fa-solid fa-eye" data-node="messageActionHide" data-i18n="[title]Exclude message from prompts"></div>
+                                <div title="Include message in prompts" class="mes_button mes_unhide stage-node fa-solid fa-eye-slash" data-node="messageActionUnhide" data-i18n="[title]Include message in prompts"></div>
+                                <div title="Toggle media display style" class="mes_button mes_media_gallery stage-node fa-solid fa-photo-film" data-node="messageActionGallery" data-i18n="[title]Toggle media display style"></div>
+                                <div title="Toggle media display style" class="mes_button mes_media_list stage-node fa-solid fa-table-cells-large" data-node="messageActionList" data-i18n="[title]Toggle media display style"></div>
+                                <div title="Embed file or image" class="mes_button mes_embed stage-node fa-solid fa-paperclip" data-node="messageActionEmbed" data-i18n="[title]Embed file or image"></div>
+                                <div title="Jump to swipe history" class="mes_button mes_swipe_picker stage-node fa-solid fa-bookmark" data-node="messageActionSwipe" data-i18n="[title]Jump to swipe history" style="display: none;"></div>
+                                <div title="Create checkpoint" class="mes_button mes_create_bookmark stage-node fa-regular fa-solid fa-flag-checkered" data-node="messageActionBookmark" data-i18n="[title]Create checkpoint"></div>
+                                <div title="Create branch" class="mes_button mes_create_branch stage-node fa-regular fa-code-branch" data-node="messageActionBranch" data-i18n="[title]Create Branch"></div>
+                                <div title="Copy" class="mes_button mes_copy stage-node fa-solid fa-copy " data-node="messageActionCopy" data-i18n="[title]Copy"></div>
+                            </div>
+                            <div data-tooltip="Click to open checkpoint chat&#10;Shift+Click to replace the existing checkpoint with a new one" class="mes_button mes_bookmark stage-node fa-solid fa-flag" data-node="messageActionCheckpoint" data-i18n="[data-tooltip]Open checkpoint chat&#10;Shift+Click to replace the existing checkpoint with a new one"></div>
+                            <div title="Edit" class="mes_button mes_edit stage-node fa-solid fa-pencil " data-node="messageActionEdit" data-i18n="[title]Edit"></div>
+                        </div>
+                        <div class="mes_edit_buttons">
+                            <div class="mes_edit_done menu_button stage-node  fa-solid fa-check" data-node="messageEditDone" title="Confirm" data-i18n="[title]Confirm"></div>
+                            <div class="mes_edit_copy menu_button stage-node  fa-solid fa-copy" data-node="messageEditCopy" title="Copy this message" data-i18n="[title]Copy this message"></div>
+                            <div class="mes_edit_add_reasoning menu_button stage-node fa-solid fa-lightbulb" data-node="messageEditReasoning" title="Add a reasoning block" data-i18n="[title]Add a reasoning block"></div>
+                            <div class="mes_edit_delete menu_button stage-node  fa-solid fa-trash-can" data-node="messageEditDelete" title="Delete this message" data-i18n="[title]Delete this message"></div>
+                            <div class="mes_edit_up menu_button stage-node  fa-solid fa-chevron-up " data-node="messageEditUp" title="Move message up" data-i18n="[title]Move message up"></div>
+                            <div class="mes_edit_down menu_button stage-node  fa-solid fa-chevron-down" data-node="messageEditDown" title="Move message down" data-i18n="[title]Move message down"></div>
+                            <div class="mes_edit_cancel menu_button stage-node  fa-solid fa-xmark" data-node="messageEditCancel" title="Cancel" data-i18n="[title]Cancel"></div>
+                        </div>
+                    </div>
+                    <details class="mes_reasoning_details">
+                        <summary class="mes_reasoning_summary flex-container">
+                            <div class="mes_reasoning_header_block flex-container">
+                                <div class="mes_reasoning_header flex-container">
+                                    <span class="mes_reasoning_header_title" data-i18n="Thought for some time">Thought for some time</span>
+                                    <div class="mes_reasoning_arrow fa-solid fa-chevron-up"></div>
+                                </div>
+                            </div>
+                            <div class="mes_reasoning_actions flex-container">
+                                <div class="mes_reasoning_edit_done menu_button edit_button fa-solid fa-check" title="Confirm" data-i18n="[title]Confirm Edit"></div>
+                                <div class="mes_reasoning_delete menu_button edit_button fa-solid fa-trash-can" title="Remove reasoning" data-i18n="[title]Remove reasoning"></div>
+                                <div class="mes_reasoning_edit_cancel menu_button edit_button fa-solid fa-xmark" title="Cancel edit" data-i18n="[title]Cancel edit"></div>
+                                <div class="mes_reasoning_close_all mes_button fa-solid fa-minimize" title="Collapse all reasoning blocks" data-i18n="[title]Collapse all reasoning blocks"></div>
+                                <div class="mes_reasoning_copy mes_button fa-solid fa-copy" title="Copy reasoning" data-i18n="[title]Copy reasoning"></div>
+                                <div class="mes_reasoning_edit mes_button fa-solid fa-pencil" title="Edit reasoning" data-i18n="[title]Edit reasoning"></div>
+                            </div>
+                        </summary>
+                        <div class="mes_reasoning"></div>
+                    </details>
+                    <div class="mes_text stage-node" data-node="userText"><h1 data-node="userHeading1">场景标题 H1</h1><h2 data-node="userHeading2">章节标题 H2</h2><h3 data-node="userHeading3">段落标题 H3</h3><h4 data-node="userHeading4">小节标题 H4</h4><h5 data-node="userHeading5">细分标题 H5</h5><h6 data-node="userHeading6">注记标题 H6</h6><p>我把书页合上，抬头看向他。</p></div>
+                    <div class="mes_media_wrapper"></div>
+                    <div class="mes_file_wrapper"></div>
+                    <div class="mes_bias"></div>
+                </div>
+                <div class="flex-container swipeRightBlock flexFlowColumn flexNoGap">
+                    <div class="swipe_right fa-solid fa-chevron-right"></div>
+                    <div class="swipes-counter"></div>
+                </div>
+            </div></div>
               <div id="form_sheld">
                 <div id="send_form" class="no-connection stage-node" data-node="composer">
 <form id="file_form" class="wide100p displayNone"><div class="file_attached"><input id="file_form_input" type="file" multiple hidden><input id="embed_file_input" type="file" multiple hidden><i class="fa-solid fa-file-alt"></i><span class="file_name">File Name</span><span class="file_size">File Size</span><button id="file_form_reset" type="reset" class="menu_button" title="Remove the file"><i class="fa fa-times"></i></button></div></form>
