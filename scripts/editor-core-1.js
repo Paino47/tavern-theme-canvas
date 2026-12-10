@@ -91,7 +91,11 @@ popupStandard:{label:"标准弹窗",icon:"▣",selector:".popup-preview-dialog",
 popupCharacterEditor:{label:"角色高级定义",icon:"▧",selector:"#character_popup",x:0,y:0,width:720,height:560,category:"overlay",description:"官方角色高级定义编辑器；仅提供静态主题预览"},
 popupChatHistory:{label:"聊天记录管理",icon:"☷",selector:"#select_chat_popup",x:0,y:0,width:760,height:520,category:"overlay",description:"官方聊天记录管理弹层；仅提供静态主题预览"},
 worldPopupEditor:{label:"世界书管理区",icon:"▤",selector:"#world_popup",x:0,y:0,width:680,height:420,category:"overlay",description:"官方 World Info 编辑与条目管理结构；静态预览，不加载真实世界书数据"},
-popupOptionsMenu:{label:"输入栏选项菜单",icon:"☰",selector:"#options",x:0,y:0,width:250,height:420,category:"overlay",description:"官方输入栏选项菜单结构；仅提供静态主题预览"}
+popupOptionsMenu:{label:"输入栏选项菜单",icon:"☰",selector:"#options",x:0,y:0,width:250,height:420,category:"overlay",description:"官方输入栏选项菜单结构；仅提供静态主题预览"},
+popupZoomedAvatar:{label:"放大头像浮层",icon:"◉",selector:"#zoomed_avatar_template",x:0,y:0,width:300,height:360,category:"overlay",description:"SillyTavern 原生放大头像与拖动控制栏模板；静态预览"},
+popupUserAvatar:{label:"用户 Persona 头像项",icon:"◉",selector:"#user_avatar_template",x:0,y:0,width:420,height:140,category:"overlay",description:"SillyTavern 原生 Persona 头像选择项；静态预览"},
+popupGroupAvatars:{label:"群组拼贴头像",icon:"▦",selector:"#group_avatars_template",x:0,y:0,width:280,height:100,category:"overlay",description:"SillyTavern 原生一至四人群组头像拼贴模板；静态预览"},
+popupInlineAvatar:{label:"行内头像",icon:"◉",selector:"#inline_avatar_template",x:0,y:0,width:48,height:48,category:"overlay",description:"SillyTavern 原生行内头像模板；静态预览"}
 };
 const DEFAULT_NODES={
 topbar:{dx:0,dy:0,width:980,height:40,bg:"rgba(247,246,238,.94)",color:"#53624f",radius:0,opacity:100,border:"rgba(93,111,88,.19)",borderWidth:1,rotate:0,visible:true,zIndex:0},
@@ -184,7 +188,11 @@ popupStandard:{dx:0,dy:0,width:480,height:260,bg:"transparent",color:"#53624f",r
 popupCharacterEditor:{dx:0,dy:0,width:720,height:560,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
 popupChatHistory:{dx:0,dy:0,width:760,height:520,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
 worldPopupEditor:{dx:0,dy:0,width:680,height:420,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
-popupOptionsMenu:{dx:0,dy:0,width:250,height:420,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501}
+popupOptionsMenu:{dx:0,dy:0,width:250,height:420,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupZoomedAvatar:{dx:0,dy:0,width:300,height:360,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupUserAvatar:{dx:0,dy:0,width:420,height:140,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupGroupAvatars:{dx:0,dy:0,width:280,height:100,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupInlineAvatar:{dx:0,dy:0,width:48,height:48,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501}
 };
 Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;node.fontSize??=0;node.fontFamily??="inherit";node.fontWeight??="inherit";node.lineHeight??="normal";node.letterSpacing??=0;node.textAlign??="inherit";});
 let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),mobileNodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};

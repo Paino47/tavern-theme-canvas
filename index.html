@@ -36,7 +36,7 @@
     <main class="canvas-panel">
       <div class="canvas-toolbar">
         <span class="tool-label">预览</span>
-        <div class="segmented"><button class="active" data-device="desktop">桌面端</button><button data-device="mobile">手机端</button></div><select id="overlayPreviewSelect" class="overlay-preview-select" aria-label="选择原生浮层预览"><option value="">原生浮层预览</option><option value="context">角色右键菜单</option><option value="export">图片导出格式菜单</option><option value="dialogue">原生确认对话框</option><option value="popup">标准弹窗</option><option value="character">角色高级定义</option><option value="history">聊天记录管理</option><option value="options">输入栏选项菜单</option></select><button class="btn small ghost" id="showOverlayPreview">预览浮层</button>
+        <div class="segmented"><button class="active" data-device="desktop">桌面端</button><button data-device="mobile">手机端</button></div><select id="overlayPreviewSelect" class="overlay-preview-select" aria-label="选择原生浮层预览"><option value="">原生浮层预览</option><option value="context">角色右键菜单</option><option value="export">图片导出格式菜单</option><option value="dialogue">原生确认对话框</option><option value="popup">标准弹窗</option><option value="character">角色高级定义</option><option value="history">聊天记录管理</option><option value="options">输入栏选项菜单</option><option value="zoomedAvatar">放大头像浮层</option><option value="userAvatar">用户 Persona 头像项</option><option value="groupAvatars">群组拼贴头像</option><option value="inlineAvatar">行内头像</option></select><button class="btn small ghost" id="showOverlayPreview">预览浮层</button>
         <div class="toolbar-spacer"></div>
         <button class="btn small ghost" id="undoBtn" title="撤销">↶</button>
         <button class="btn small ghost" id="redoBtn" title="重做">↷</button>
@@ -407,7 +407,69 @@
 </div></div></div>
               </div>
             </div>
-            <template id="preview_options_menu_template"><div id="options" class="font-family-reset" style="display: none;">
+            <template id="preview_zoomed_avatar_template"><div id="zoomed_avatar_template" class="template_element">
+            <div class="zoomed_avatar">
+                <div class="panelControlBar flex-container">
+                    <div class="fa-fw fa-solid fa-grip drag-grabber"></div>
+                    <div class="fa-fw fa-solid fa-circle-xmark dragClose" id="closeZoom"></div>
+                </div>
+                <div class="zoomed_avatar_container">
+                    <img class="zoomed_avatar_img" src="" data-izoomify-url="" data-izoomify-magnify="1.8" data-izoomify-duration="300" alt="">
+                </div>
+            </div>
+        </div></template>
+<template id="preview_user_avatar_template"><div id="user_avatar_template" class="template_element">
+            <div class="avatar-container">
+                <div imgfile="" class="avatar">
+                    <img src="" alt="User Avatar">
+                </div>
+                <div class="flex-container wide100pLess70px character_select_container">
+                    <div class="wide100p character_name_block">
+                        <span class="ch_name flex1">示例 Persona</span>
+                        <small class="ch_additional_info">当前用户形象</small>
+                    </div>
+                    <div class="ch_description">酒馆用户 Persona 头像选择项预览。</div>
+                    <div class="avatar_container_states buttons_block">
+                        <div class="locked_to_chat_label avatar_state has_hover_label menu_button menu_button_icon disabled" title="Persona is locked to the current chat">
+                            <i class="icon fa-solid fa-lock fa-fw"></i>
+                            <i class="label_icon icon fa-solid fa-comments fa-fw"></i>
+                            <div class="label">Chat</div>
+                        </div>
+                        <div class="locked_to_character_label avatar_state has_hover_label menu_button menu_button_icon disabled" title="Persona is locked to the current character">
+                            <i class="icon fa-solid fa-lock fa-fw"></i>
+                            <i class="label_icon icon fa-solid fa-user fa-fw"></i>
+                            <div class="label">Character</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></template>
+<template id="preview_group_avatars_template"><div id="group_avatars_template" class="template_element">
+            <div class="avatar avatar_collage collage_1">
+                <img alt="img1" class="img_1" src="">
+            </div>
+            <div class="avatar avatar_collage collage_2">
+                <img alt="img1" class="img_1" src="">
+                <img alt="img2" class="img_2" src="">
+            </div>
+            <div class="avatar avatar_collage collage_3">
+                <img alt="img1" class="img_1" src="">
+                <img alt="img2" class="img_2" src="">
+                <img alt="img3" class="img_3" src="">
+            </div>
+            <div class="avatar avatar_collage collage_4">
+                <img alt="img1" class="img_1" src="">
+                <img alt="img2" class="img_2" src="">
+                <img alt="img3" class="img_3" src="">
+                <img alt="img4" class="img_4" src="">
+            </div>
+        </div></template>
+<template id="preview_inline_avatar_template"><div id="inline_avatar_template" class="template_element">
+            <div class="avatar inline_avatar flex alignitemscenter textAlignCenter">
+                <img src="" alt="Inline avatar">
+            </div>
+        </div></template>
+<template id="preview_options_menu_template"><div id="options" class="font-family-reset" style="display: none;">
         <div class="options-content">
             <a id="option_close_chat" class="displayNone">
                 <i class="fa-lg fa-solid fa-times"></i>
