@@ -188,7 +188,11 @@ popupStandard:{dx:0,dy:0,width:480,height:260,bg:"transparent",color:"#53624f",r
 popupCharacterEditor:{dx:0,dy:0,width:720,height:560,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
 popupChatHistory:{dx:0,dy:0,width:760,height:520,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
 worldPopupEditor:{dx:0,dy:0,width:680,height:420,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:0},
-popupOptionsMenu:{dx:0,dy:0,width:250,height:420,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501}
+popupOptionsMenu:{dx:0,dy:0,width:250,height:420,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupZoomedAvatar:{dx:0,dy:0,width:300,height:360,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupUserAvatar:{dx:0,dy:0,width:420,height:140,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupGroupAvatars:{dx:0,dy:0,width:280,height:100,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501},
+popupInlineAvatar:{dx:0,dy:0,width:48,height:48,bg:"transparent",color:"#53624f",radius:6,opacity:100,border:"transparent",borderWidth:0,rotate:0,visible:true,zIndex:8501}
 };
 Object.values(DEFAULT_NODES).forEach(node=>{node.zIndex=0;node.fontSize??=0;node.fontFamily??="inherit";node.fontWeight??="inherit";node.lineHeight??="normal";node.letterSpacing??=0;node.textAlign??="inherit";});
 let state={name:"未命名主题",theme:{...DEFAULT_THEME},nodes:structuredClone(DEFAULT_NODES),mobileNodes:structuredClone(DEFAULT_NODES),assets:[],decorations:[],selected:"aiMessage",selectedAsset:null,placingAssetId:null,tab:"components",device:"desktop",zoom:1,extraCss:"",backgroundUrl:"",projectVersion:2};
