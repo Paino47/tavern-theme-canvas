@@ -56,7 +56,7 @@ for(const id of ['popupContextMenu','popupExportFormat','popupDialogue','popupSt
 if(!script.includes("options:['#preview_options_menu_template','#options','popupOptionsMenu']"))throw new Error('输入栏选项菜单未接入浮层预览');
 for(const token of ["zoomedAvatar:['#preview_zoomed_avatar_template','#zoomed_avatar_template','popupZoomedAvatar']","userAvatar:['#preview_user_avatar_template','#user_avatar_template','popupUserAvatar']","groupAvatars:['#preview_group_avatars_template','#group_avatars_template','popupGroupAvatars']","inlineAvatar:['#preview_inline_avatar_template','#inline_avatar_template','popupInlineAvatar']"])if(!script.includes(token))throw new Error('头像模板未接入预览：'+token);
 if(!script.includes("character:['#preview_character_editor_template','#character_popup','popupCharacterEditor']")||!script.includes("history:['#preview_chat_history_template','#select_chat_popup','popupChatHistory']"))throw new Error('角色高级定义或聊天记录管理未接入浮层预览');
-for(const token of ['function mountNativeMediaSamples()','aiMediaImage','aiMediaVideo','aiMediaAudio','aiMediaFile'])if(!preview.includes(token))throw new Error('消息媒体预览缺少挂载结构：'+token);
+for(const token of ['function mountNativeMediaSamples()','aiMediaImage','aiMediaVideo','aiMediaAudio','aiMediaFile'])if(!script.includes(token))throw new Error('消息媒体预览缺少挂载结构：'+token);
 if(!script.includes('function renderOverlayPreview(type)')||!script.includes('function closeOverlayPreview()')||!script.includes("template.content.cloneNode(true)"))throw new Error('原生浮层缺少模板克隆预览机制');
 
 console.log(`Build check passed: JS syntax, ${Object.keys(meta).length} verified SillyTavern DOM components, all nine toolbar entries, native theme JSON, safe CSS export, and project/theme separation.`);
