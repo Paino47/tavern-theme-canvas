@@ -7,7 +7,7 @@ new Function(script);
 const css=readFileSync(resolve(process.cwd(),'styles.css'),'utf8');
 if(!script.includes('TAVERN_PREVIEW_COMMIT="82b64a45c34facbc98ff4b9f33c067d3ccab6a17"'))throw new Error('预览未锁定官方 SillyTavern release commit');
 if(!script.includes("document.createElement('iframe')")||!script.includes('contentDocument'))throw new Error('官方预览未使用独立 iframe 视口');
-if(!script.includes('function setPreviewVar(name,value)')||!script.includes('stageRoot?.documentElement.style.setProperty(name,value)')||!script.includes('setPreviewVar(variable,key===\'chat_width\''))throw new Error('主题变量未同步到原生预览文档');
+if(!script.includes('function setPreviewVar(name,value)')||!script.includes('stageRoot.documentElement.style.setProperty(name,value)')||!script.includes('setPreviewVar(variable,key===\'chat_width\''))throw new Error('主题变量未同步到原生预览文档');
 if(script.includes('attachShadow'))throw new Error('旧 Shadow DOM 预览实现未清理');
 if(!script.includes('viewport-fit=cover')||!script.includes('stageRoot?.defaultView?.addEventListener(\'pointermove\'' )||!script.includes('stageRoot?.defaultView?.addEventListener(\'pointerup\''))throw new Error('iframe 预览缺少真实视口或内部拖拽事件');
 for(const asset of ['webfonts/NotoSans/stylesheet.css','webfonts/NotoSansMono/stylesheet.css','css/fontawesome.min.css','css/solid.min.css','css/brands.min.css','css/bright.min.css','style.css','css/st-tailwind.css','css/mobile-styles.css'])if(!script.includes(asset))throw new Error('预览缺少官方样式资源：'+asset);
