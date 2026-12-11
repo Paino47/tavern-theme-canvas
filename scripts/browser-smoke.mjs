@@ -339,6 +339,11 @@ async function run() {
     45000
   );
   assert(runtimeExceptions.length === 0, '画布初始化阶段出现浏览器异常', runtimeExceptions);
+  await waitFor(
+    "(() => { const left = stageRoot?.querySelector('#left-nav-panel'); const right = stageRoot?.querySelector('#right-nav-panel'); return left && right && getComputedStyle(left).display === 'none' && getComputedStyle(right).display === 'none'; })()",
+    'SillyTavern 原生抽屉初始关闭过渡',
+    5000
+  );
   const desktop = await evaluate(`({
     viewport: [innerWidth, innerHeight],
     iframe: (() => {
