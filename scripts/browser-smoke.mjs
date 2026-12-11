@@ -20,6 +20,10 @@ let socket;
 let profileDir;
 let requestId = 0;
 const pending = new Map();
+let browserPath = '';
+let browserStderr = '';
+let browserSpawnError = '';
+let browserExit = null;
 
 function assert(condition, message, details) {
   if (!condition) {
@@ -29,34 +33,22 @@ function assert(condition, message, details) {
 }
 
 function findChrome() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable'
-  ].filter(Boolean);
+  const candidates = [];
   const browserCache = join(homedir(), '.cache', 'ms-playwright');
   if (existsSync(browserCache)) {
     for (const directory of readdirSync(browserCache)) {
-      if (!directory.startsWith('chromium-')) continue;
-      for (const relative of [
-        'chrome-linux64/chrome',
-        'chrome-linux/chrome',
-        'chrome-linux64/headless_shell',
-        'chrome-linux/headless_shell'
-      ]) candidates.push(join(browserCache, directory, relative));
+      if (directory.startsWith('chromium-')) {
+        for (const relative of ['chrome-linux64/chrome', 'chrome-linux/chrome']) candidates.push(join(browserCache, directory, relative));
+      }
     }
   }
+  if (process.env.CHROME_PATH) candidates.push(process.env.CHROME_PATH);
+  candidates.push('/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable');
   for (const candidate of candidates) {
-    try {
-      accessSync(candidate, constants.X_OK);
-      return candidate;
-    } catch {}
+    try { accessSync(candidate, constants.X_OK); return candidate; } catch {}
   }
   throw new Error('找不到 Chromium。CI 应先执行 playwright install chromium。');
 }
-
 function mimeType(path) {
   return ({
     '.html': 'text/html; charset=utf-8',
@@ -123,6 +115,8 @@ async function waitForJson(url, predicate, timeout = 15000) {
   const start = Date.now();
   let lastError;
   while (Date.now() - start < timeout) {
+    if (browserSpawnError) throw new Error('Chromium 启动失败：' + browserSpawnError + '\\n' + browserStderr);
+    if (browser && browser.exitCode !== null && browser.exitCode !== undefined) throw new Error('Chromium 提前退出：' + JSON.stringify(browserExit) + '\\n' + browserStderr);
     try {
       const response = await fetch(url);
       if (response.ok) {
@@ -305,7 +299,9 @@ async function run() {
   const pagePort = await startServer();
   const debugPort = await freePort();
   profileDir = join(tmpdir(), 'tavern-theme-canvas-chrome-' + process.pid);
-  browser = spawn(findChrome(), [
+  browserPath = findChrome();
+  rmSync(profileDir, { recursive: true, force: true });
+  browser = spawn(browserPath, [
     '--headless=new',
     '--no-sandbox',
     '--disable-dev-shm-usage',
@@ -319,9 +315,12 @@ async function run() {
     '--user-data-dir=' + profileDir,
     '--window-size=1440,1000',
     'about:blank'
-  ], { stdio: 'ignore' });
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  browser.stderr.on('data', chunk => { browserStderr += chunk.toString(); });
+  browser.once('error', error => { browserSpawnError = error.message; });
   browser.once('exit', (code, signal) => {
-    if (code !== 0 && code !== null) failures.push('Chromium 异常退出：' + code + ' ' + signal);
+    browserExit = { code, signal };
+    if (code !== 0 && code !== null) failures.push('Chromium 异常退出：' + code + ' ' + signal + ' ' + browserStderr);
   });
 
   await connectChrome(debugPort);
@@ -489,6 +488,10 @@ async function run() {
   assert(pageErrors.length === 0, '浏览器运行时出现未捕获异常', pageErrors);
   writeFileSync(join(resultDir, 'report.json'), JSON.stringify({
     status: 'passed',
+    browserPath,
+    browserExit,
+    browserSpawnError,
+    browserStderr,
     completed,
     consoleErrors,
     runtimeExceptions
@@ -533,6 +536,10 @@ try {
   if (existsSync(resultDir)) {
     writeFileSync(join(resultDir, 'report.json'), JSON.stringify({
       status: failures.length ? 'failed' : 'passed',
+      browserPath,
+      browserExit,
+      browserSpawnError,
+      browserStderr,
       completed,
       failures,
       consoleErrors,
