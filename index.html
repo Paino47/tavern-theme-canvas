@@ -245,8 +245,268 @@
 <div id="sys-settings-button" class="drawer stage-node" data-node="navApiConnections">
 <div class="drawer-toggle drawer-header"><div id="API-status-top" class="drawer-icon fa-solid fa-plug-circle-exclamation fa-fw closedIcon" title="API Connections"></div></div>
 <div id="rm_api_block" class="drawer-content closedDrawer stage-node" data-node="apiConnectionsPanel">
-<h3 class="margin0" id="title_api">API</h3><div class="flex-container flexFlowColumn"><div id="main-API-selector-block"><select id="main_api" class="text_pole"><option value="textgenerationwebui">Text Completion</option><option value="openai">Chat Completion</option><option value="novel">NovelAI</option><option value="koboldhorde">AI Horde</option><option value="kobold">KoboldAI Classic</option></select></div><div id="kobold_horde"><div id="kobold_horde_block"><a href="https://aihorde.net/" target="_blank">AI Horde Website</a><p>Avoid sending sensitive information to the Horde.</p></div></div><div id="api_button"><button class="menu_button">Connect</button><button class="menu_button">Save Settings</button></div></div>
-</div></div>
+<h3 class="margin0" id="title_api">API</h3><div class="flex-container flexFlowColumn"><div id="main-API-selector-block" class="stage-node" data-node="apiProviderSelection"><select id="main_api" class="text_pole stage-node" data-node="apiProviderSelect"><option value="textgenerationwebui">Text Completion</option><option value="openai">Chat Completion</option><option value="novel">NovelAI</option><option value="koboldhorde">AI Horde</option><option value="kobold">KoboldAI Classic</option></select></div><div id="kobold_horde" style="position: relative;" class="stage-node" data-node="hordeProviderPanel"> 
+                        <form action="javascript:void(null);" method="post" enctype="multipart/form-data">
+                            <div id="kobold_horde_block" class="stage-node" data-node="hordeSettingsPanel">
+                                <ul>
+                                    <li>
+                                        <a target="_blank" href="https://aihorde.net/" data-i18n="AI Horde Website">
+                                            AI Horde Website
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <span data-i18n="Avoid sending sensitive information to the Horde.">Avoid sending sensitive information to the Horde.</span>
+                                        <a target="_blank" href="https://docs.sillytavern.app/usage/api-connections/horde/" data-i18n="Review the Privacy statement">
+                                            Review the Privacy statement
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a target="_blank" href="https://aihorde.net/register" data-i18n="Register a Horde account for faster queue times">
+                                            Register a Horde account for faster queue times
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a target="_blank" href="https://github.com/Haidra-Org/horde-worker-reGen?tab=readme-ov-file#ai-horde-worker-regen" data-i18n="Learn how to contribute your idle GPU cycles to the Horde">
+                                            Learn how to contribute your idle GPU cycles to the Horde
+                                        </a>
+                                    </li>
+                                </ul>
+                                <label for="horde_auto_adjust_context_length" class="checkbox_label">
+                                    <input id="horde_auto_adjust_context_length" type="checkbox" />
+                                    <span data-i18n="Adjust context size to worker capabilities">Adjust context size to worker capabilities</span>
+                                </label>
+                                <label for="horde_auto_adjust_response_length" class="checkbox_label">
+                                    <input id="horde_auto_adjust_response_length" type="checkbox" />
+                                    <span data-i18n="Adjust response length to worker capabilities">Adjust response length to worker capabilities</span>
+                                </label>
+                                <label for="horde_trusted_workers_only" class="checkbox_label" title="Can help with bad responses by queueing only the approved workers. May slowdown the response time." data-i18n="[title]Can help with bad responses by queueing only the approved workers. May slowdown the response time.">
+                                    <input id="horde_trusted_workers_only" type="checkbox" />
+                                    <span data-i18n="Trusted workers only">Trusted workers only</span>
+                                </label>
+                                <small id="adjustedHordeParams"><span data-i18n="Context">Context</span>: --, <span data-i18n="Response">Response</span>: --</small>
+                                <h4 data-i18n="API key">API key</h4>
+                                <small>
+                                    <span data-i18n="Get it here:">Get it here: </span> <a target="_blank" href="https://aihorde.net/register" data-i18n="Register">Register</a> (<a id="horde_kudos" href="javascript:void(0);" data-i18n="View my Kudos">View my Kudos</a>)<br>
+                                    <span data-i18n="Enter">Enter </span> <span class="monospace">0000000000</span> <span data-i18n="to use anonymous mode.">to use anonymous mode. </span>
+                                </small>
+                                <div class="flex-container">
+                                    <input id="horde_api_key" name="horde_api_key" class="text_pole flex1 stage-node" data-node="hordeApiKey" type="text" placeholder="0000000000" autocomplete="off">
+                                    <div title="Save and connect" data-i18n="[title]Save and connect" class="menu_button fa-solid fa-plug fa-fw" id="horde_api_key_button" class="stage-node" data-node="hordeConnectButton"></div>
+                                    <div title="Manage API keys" data-i18n="[title]Manage API keys" class="menu_button fa-solid fa-key fa-fw manage-api-keys" data-key="api_key_horde"></div>
+                                </div>
+                                <div data-for="horde_api_key" class="neutral_warning" data-i18n="For privacy reasons, your API key will be hidden after you click 'Connect'.">
+                                    For privacy reasons, your API key will be hidden after you click 'Connect'.
+                                </div>
+                                <h4 class="horde_model_title">
+                                    <span data-i18n="Models">Models </span>
+                                    <div id="horde_refresh" title="Refresh models" data-i18n="[title]Refresh models" class="right_menu_button">
+                                        <div class="fa-solid fa-repeat "></div>
+                                    </div>
+                                </h4>
+                                <select id="horde_model" class="stage-node" data-node="hordeModelSelect" multiple>
+                                    <option data-i18n="-- Horde models not loaded --">-- Horde models not loaded --</option>
+                                </select>
+                            </div>
+                            <div class="online_status">
+                                <div class="online_status_indicator"></div>
+                                <div data-i18n="Not connected..." class="online_status_text">Not connected...</div>
+                            </div>
+                        </form>
+                    </div><div id="kobold_api" style="position: relative;" class="stage-node" data-node="koboldProviderPanel"> 
+                        <form action="javascript:void(null);" method="post" enctype="multipart/form-data">
+                            <div id="kobold_api_block" class="stage-node" data-node="koboldSettingsPanel">
+                                <h4 data-i18n="API url">API url</h4>
+                                <small data-i18n="Example: http://127.0.0.1:5000/api ">Example: http://127.0.0.1:5000/api </small>
+                                <input id="api_url_text" name="api_url" class="text_pole stage-node" data-node="koboldApiUrl" placeholder="http://127.0.0.1:5000/api" value="" autocomplete="off" data-server-history="kobold">
+                                <div id="koboldcpp_hint" class="neutral_warning displayNone">
+                                    KoboldCpp works better when you select the Text Completion API and then KoboldCpp as a type!
+                                </div>
+                                <div class="flex-container">
+                                    <div id="api_button" class="api_button menu_button menu_button_icon stage-node" data-node="koboldConnectButton" type="submit" data-i18n="Connect" data-server-connect="kobold">Connect</div>
+                                    <div class="api_loading menu_button menu_button_icon" data-i18n="Cancel">Cancel</div>
+                                </div>
+                            </div>
+                            <div class="online_status">
+                                <div class="online_status_indicator"></div>
+                                <div class="online_status_text" data-i18n="Not connected...">Not connected...</div>
+                            </div>
+                        </form>
+                    </div><div id="novel_api" style="position: relative;" class="stage-node" data-node="novelProviderPanel"> 
+                        <form action="javascript:void(null);" method="post" enctype="multipart/form-data">
+                            <h4 data-i18n="Novel API key">Novel API key</h4>
+                            <span>
+                                <ol>
+                                    <li>
+                                        <a href="https://docs.sillytavern.app/usage/api-connections/novelai/" class="notes-link" target="_blank"> <span data-i18n="Get your NovelAI API Key">Get your NovelAI API key</span></a>
+                                    </li>
+                                    <li><span data-i18n="Enter it in the box below">Enter it in the box below:</span>
+                                    </li>
+                                </ol>
+                            </span>
+                            <div class="flex-container">
+                                <input id="api_key_novel" name="api_key_novel" class="text_pole flex1 wide100p stage-node" data-node="novelApiKey" type="text" autocomplete="off">
+                                <div title="Manage API keys" data-i18n="[title]Manage API keys" class="menu_button fa-solid fa-key fa-fw manage-api-keys" data-key="api_key_novel">
+                                </div>
+                            </div>
+                            <div data-for="api_key_novel" class="neutral_warning" data-i18n="For privacy reasons, your API key will be hidden after you click 'Connect'.">
+                                For privacy reasons, your API key will be hidden after you click 'Connect'.
+                            </div>
+                            <h4><span data-i18n="Novel AI Model">Novel AI Model</span>
+                                <a href="https://docs.sillytavern.app/usage/api-connections/novelai/#models" class="notes-link" target="_blank">
+                                    <span class="fa-solid fa-circle-question note-link-span"></span>
+                                </a>
+                            </h4>
+                            <select id="model_novel_select" class="stage-node" data-node="novelModelSelect">
+                                <option value="clio-v1">Clio</option>
+                                <option value="kayra-v1">Kayra</option>
+                                <option value="llama-3-erato-v1">Erato</option>
+                            </select>
+                            <div class="flex-container">
+                                <div id="api_button_novel" class="api_button menu_button menu_button_icon stage-node" data-node="novelConnectButton" type="submit" data-i18n="Connect">Connect</div>
+                                <div class="api_loading menu_button menu_button_icon" data-i18n="Cancel">Cancel</div>
+                            </div>
+                        </form>
+                        <div class="online_status">
+                            <div class="online_status_indicator"></div>
+                            <div class="online_status_text" data-i18n="No connection...">No connection... </div>
+                        </div>
+                    </div><div id="openai_api" class="stage-node" data-node="openaiProviderPanel">
+<h4 class="margin0">Chat Completion Source</h4>
+<select id="chat_completion_source" class="stage-node" data-node="chatCompletionSource">
+                            <optgroup>
+                                <option value="openai">OpenAI</option>
+                                <option value="custom" data-i18n="Custom (OpenAI-compatible)">Custom (OpenAI-compatible)</option>
+                            </optgroup>
+                            <optgroup>
+                                <option value="ai21">AI21</option>
+                                <option value="aimlapi">AI/ML API</option>
+                                <option value="azure_openai">Azure OpenAI</option>
+                                <option value="chutes">Chutes</option>
+                                <option value="claude">Claude</option>
+                                <option value="workers_ai">Cloudflare Workers AI</option>
+                                <option value="cohere">Cohere</option>
+                                <!-- Temporarily disabled. -->
+                                <!-- <option value="cometapi">CometAPI</option> -->
+                                <option value="deepseek">DeepSeek</option>
+                                <option value="electronhub">Electron Hub</option>
+                                <option value="fireworks">Fireworks AI</option>
+                                <option value="groq">Groq</option>
+                                <option value="makersuite">Google AI Studio</option>
+                                <option value="vertexai">Google Vertex AI</option>
+                                <option value="mistralai">MistralAI</option>
+                                <option value="minimax">MiniMax</option>
+                                <option value="moonshot">Moonshot AI</option>
+                                <option value="nanogpt">NanoGPT</option>
+                                <option value="openrouter">OpenRouter</option>
+                                <option value="perplexity">Perplexity</option>
+                                <option value="pollinations">Pollinations</option>
+                                <option value="siliconflow">SiliconFlow</option>
+                                <option value="xai">xAI (Grok)</option>
+                                <option value="zai">Z.AI (GLM)</option>
+                            </optgroup>
+                        </select>
+<h4>API key</h4>
+<div class="flex-container"><input id="api_key_openai" name="api_key_openai" class="text_pole flex1 stage-node" data-node="openaiApiKey" value="" type="text" autocomplete="off"><div title="Manage API keys" class="menu_button fa-solid fa-key fa-fw manage-api-keys" data-key="api_key_openai"></div></div>
+<div id="ReverseProxyWarningMessage2" class="reverse_proxy_warning"><b>Use "Proxy password" field instead. This input will be ignored.</b></div>
+<div data-for="api_key_openai" class="neutral_warning">For privacy reasons, your API key will be hidden after you click 'Connect'.</div>
+<div><h4>OpenAI Model</h4><select id="model_openai_select" class="stage-node" data-node="openaiModelSelect">
+                                    <optgroup label="GPT-6">
+                                        <option value="gpt-6-astra">gpt-6-astra</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-5.6">
+                                        <option value="gpt-5.6">gpt-5.6</option>
+                                        <option value="gpt-5.6-sol">gpt-5.6-sol</option>
+                                        <option value="gpt-5.6-terra">gpt-5.6-terra</option>
+                                        <option value="gpt-5.6-luna">gpt-5.6-luna</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-5.5">
+                                        <option value="gpt-5.5">gpt-5.5</option>
+                                        <option value="gpt-5.5-2026-04-23">gpt-5.5-2026-04-23</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-5.4">
+                                        <option value="gpt-5.4">gpt-5.4</option>
+                                        <option value="gpt-5.4-2026-03-05">gpt-5.4-2026-03-05</option>
+                                        <option value="gpt-5.4-mini">gpt-5.4-mini</option>
+                                        <option value="gpt-5.4-mini-2026-03-17">gpt-5.4-mini-2026-03-17</option>
+                                        <option value="gpt-5.4-nano">gpt-5.4-nano</option>
+                                        <option value="gpt-5.4-nano-2026-03-17">gpt-5.4-nano-2026-03-17</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-5.3">
+                                        <option value="gpt-5.3-chat-latest">gpt-5.3-chat-latest (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-5.2">
+                                        <option value="gpt-5.2">gpt-5.2</option>
+                                        <option value="gpt-5.2-2025-12-11">gpt-5.2-2025-12-11</option>
+                                        <option value="gpt-5.2-chat-latest">gpt-5.2-chat-latest (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-5.1">
+                                        <option value="gpt-5.1">gpt-5.1</option>
+                                        <option value="gpt-5.1-2025-11-13">gpt-5.1-2025-11-13</option>
+                                        <option value="gpt-5.1-chat-latest">gpt-5.1-chat-latest</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-5">
+                                        <option value="gpt-5">gpt-5</option>
+                                        <option value="gpt-5-2025-08-07">gpt-5-2025-08-07 (deprecated)</option>
+                                        <option value="gpt-5-chat-latest">gpt-5-chat-latest</option>
+                                        <option value="gpt-5-mini">gpt-5-mini</option>
+                                        <option value="gpt-5-mini-2025-08-07">gpt-5-mini-2025-08-07 (deprecated)</option>
+                                        <option value="gpt-5-nano">gpt-5-nano</option>
+                                        <option value="gpt-5-nano-2025-08-07">gpt-5-nano-2025-08-07 (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-4.1">
+                                        <option value="gpt-4.1">gpt-4.1</option>
+                                        <option value="gpt-4.1-2025-04-14">gpt-4.1-2025-04-14</option>
+                                        <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+                                        <option value="gpt-4.1-mini-2025-04-14">gpt-4.1-mini-2025-04-14</option>
+                                        <option value="gpt-4.1-nano">gpt-4.1-nano (deprecated)</option>
+                                        <option value="gpt-4.1-nano-2025-04-14">gpt-4.1-nano-2025-04-14 (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="o4">
+                                        <option value="o4-mini">o4-mini (deprecated)</option>
+                                        <option value="o4-mini-2025-04-16">o4-mini-2025-04-16 (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="o3">
+                                        <option value="o3">o3</option>
+                                        <option value="o3-2025-04-16">o3-2025-04-16 (deprecated)</option>
+                                        <option value="o3-mini">o3-mini (deprecated)</option>
+                                        <option value="o3-mini-2025-01-31">o3-mini-2025-01-31 (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="o1">
+                                        <option value="o1">o1 (deprecated)</option>
+                                        <option value="o1-2024-12-17">o1-2024-12-17 (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-4o">
+                                        <option value="gpt-4o">gpt-4o</option>
+                                        <option value="gpt-4o-2024-11-20">gpt-4o-2024-11-20</option>
+                                        <option value="gpt-4o-2024-08-06">gpt-4o-2024-08-06</option>
+                                        <option value="gpt-4o-2024-05-13">gpt-4o-2024-05-13</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-4o mini">
+                                        <option value="gpt-4o-mini">gpt-4o-mini</option>
+                                        <option value="gpt-4o-mini-2024-07-18">gpt-4o-mini-2024-07-18</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-4 Turbo and GPT-4">
+                                        <option value="gpt-4-turbo">gpt-4-turbo (deprecated)</option>
+                                        <option value="gpt-4-turbo-2024-04-09">gpt-4-turbo-2024-04-09 (deprecated)</option>
+                                        <option value="gpt-4">gpt-4 (deprecated)</option>
+                                        <option value="gpt-4-0613">gpt-4-0613 (2023, deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="GPT-3.5 Turbo">
+                                        <option value="gpt-3.5-turbo">gpt-3.5-turbo (deprecated)</option>
+                                        <option value="gpt-3.5-turbo-0125">gpt-3.5-turbo-0125 (2024, deprecated)</option>
+                                        <option value="gpt-3.5-turbo-1106">gpt-3.5-turbo-1106 (2023, deprecated)</option>
+                                        <option value="gpt-3.5-turbo-instruct">gpt-3.5-turbo-instruct (deprecated)</option>
+                                    </optgroup>
+                                    <optgroup label="Other">
+                                        <option value="babbage-002">babbage-002</option>
+                                        <option value="davinci-002">davinci-002</option>
+                                    </optgroup>
+                                    <optgroup id="openai_external_category" label="External">
+                                    </optgroup>
+                                </select></div>
+<div class="flex-container flex"><div id="api_button_openai" class="api_button menu_button menu_button_icon stage-node" data-node="openaiConnectButton" type="submit" data-i18n="Connect"><div class="api_loading menu_button menu_button_icon">Cancel</div><div id="customize_additional_parameters" class="menu_button menu_button_icon">Additional Parameters</div><div id="test_api_button" class="menu_button menu_button_icon">Test Connection</div></div>
+<div class="online_status"><div class="online_status_indicator"></div><div class="online_status_text">Not connected...</div></div>
+</div></div></div>
 <div id="advanced-formatting-button" class="drawer stage-node" data-node="navFormatting">
 <div class="drawer-toggle"><div class="drawer-icon fa-solid fa-font fa-fw closedIcon" title="AI Response Formatting"></div></div>
 <div id="AdvancedFormatting" class="drawer-content closedDrawer stage-node" data-node="formattingPanel">
