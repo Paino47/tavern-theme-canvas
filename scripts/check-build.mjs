@@ -15,6 +15,10 @@ for(const asset of ['webfonts/NotoSans/stylesheet.css','webfonts/NotoSansMono/st
 if(/#top-settings-holder\s*\.drawer-icon:before|#leftNavDrawerIcon:before|#API-status-top:before/.test(script))throw new Error('预览不得用手工字符伪装酒馆原生图标');
 if(!html.includes('href="./styles.css"'))throw new Error('HTML 未加载样式表');if(!/<div id="top-bar"[^>]*>\s*<\/div>/.test(html))throw new Error('此版本的 #top-bar 应保持为空容器');if((html.match(/class="drawer(?:\s|")/g)||[]).length!==9)throw new Error('预览必须包含官方九个顶层抽屉入口');if(!script.includes("stageRoot.addEventListener('click'"))throw new Error('预览缺少抽屉开合交互');
 if(!script.includes(".openDrawer:not(.pinnedOpen)")||!script.includes(".openIcon:not(.drawerPinnedOpen)")||!script.includes("icon?.classList.add('openIcon')"))throw new Error('原生抽屉图标与面板状态未同步');
+if(!script.includes("setTemplateImage('preview_zoomed_avatar_template','.zoomed_avatar_img')")||!script.includes("setTemplateImage('preview_user_avatar_template','.avatar img')"))throw new Error('头像浮层缺少可视化样例图片');
+if(!script.includes("stageRoot.querySelectorAll('.drawer-content.closedDrawer').forEach(panel=>panel.style.display='none')")||!script.includes("panel.style.display='flex';panel.classList.remove('closedDrawer')")||!script.includes("panel.style.display='none';panel.classList.remove('openDrawer')"))throw new Error('预览层未正确同步原生抽屉开关状态');
+if(!script.includes("stageRoot.querySelectorAll('.stage-node,.deco-image').forEach")||!script.includes("stageRoot?.querySelector('#stageHint')"))throw new Error('iframe 内选中状态或放置提示仍引用错误文档');
+if(!script.includes('const base=deco?state.decorations.find(d=>d.id===node.dataset.deco):activeNodes()[id]'))throw new Error('移动端拖动起点未读取当前设备独立布局');
 const getConst=(name,next)=>{const start=script.indexOf(`const ${name}=`);if(start<0)throw new Error(`缺少常量：${name}`);const end=script.indexOf(next,start);if(end<0)throw new Error(`无法定位常量：${name}`);return new Function(`${script.slice(start,end).trim().replace(/;$/,'')};return ${name};`)();};
 const meta=getConst('NODE_META','\nconst DEFAULT_NODES=');
 const nodes=getConst('DEFAULT_NODES','\nObject.values(DEFAULT_NODES)');

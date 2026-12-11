@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node scripts/check-build.mjs",
     "build": "npm test && node scripts/build.mjs",
-    "deploy": "npx wrangler@latest deploy"
+    "deploy": "npx wrangler@latest deploy",
+    "test:browser": "node scripts/browser-smoke.mjs"
   }
 }
