@@ -347,7 +347,7 @@ async function run() {
     })(),
     messages: stageRoot.querySelectorAll('#chat .mes').length,
     stylesheets: [...stageRoot.querySelectorAll('link[rel="stylesheet"]')].filter(link => link.sheet).length,
-    styleSheetDetails: [...stageRoot.querySelectorAll('link[rel="stylesheet"]')].map(link => ({ file: new URL(link.href).pathname.split('/').pop(), loaded: Boolean(link.sheet) })),
+    styleSheetDetails: [...stageRoot.querySelectorAll('link[rel="stylesheet"]')].map(link => ({ file: new URL(link.href).pathname.split('/').pop(), href: link.href, loaded: Boolean(link.sheet) })),
     leftDrawer: (() => {
       const panel = stageRoot.querySelector('#left-nav-panel');
       const rect = panel?.getBoundingClientRect();
@@ -365,6 +365,8 @@ async function run() {
     })(),
     composer: Boolean(stageRoot.querySelector('#send_form'))
   })`);
+  completed.push('桌面初始诊断：' + JSON.stringify(desktop));
+  await screenshot('desktop.png');
   assert(desktop.viewport[0] === 1440 && desktop.iframe[0] > 300, '桌面视口/画布尺寸异常', desktop);
   assert(desktop.messages >= 2 && desktop.chat && desktop.composer, '原生聊天结构未挂载', desktop);
   assert(desktop.stylesheets >= 10, '上游 SillyTavern CSS 加载数量不足', desktop);
@@ -372,8 +374,7 @@ async function run() {
   assert(desktop.leftDrawer?.display === 'none' && desktop.leftDrawer.className.includes('closedDrawer'), 'AI 参数抽屉初始化时应保持关闭', desktop.leftDrawer);
   assert(desktop.rightDrawer?.display === 'none', '角色管理抽屉初始化时应保持关闭', desktop.rightDrawer);
   assert(desktop.chatMessage?.display !== 'none' && desktop.chatMessage.width > 0 && desktop.chatMessage.height > 0, '聊天消息应在初始画布中可见', desktop.chatMessage);
-  completed.push('桌面初始化：' + JSON.stringify(desktop));
-  await screenshot('desktop.png');
+  completed.push('桌面初始化通过');
 
   const drawer = await evaluate(`(() => {
     const toggle = stageRoot.querySelector('#ai-config-button .drawer-toggle');
