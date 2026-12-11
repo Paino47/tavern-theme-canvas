@@ -25,6 +25,14 @@ let stageRoot=null;
 let suppressNextToolbarClick=false;
 function mountNativeMediaSamples(){
  if(!stageRoot||stageRoot.querySelector('[data-node="aiMediaImage"]'))return;
+ const avatar='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="36" fill="#eee8dc"/><path d="M28 256c8-63 43-101 100-101s92 38 100 101" fill="#788c7b"/><circle cx="128" cy="105" r="53" fill="#d6a486"/><path d="M70 105c0-56 25-85 61-85 40 0 64 28 64 82-19-22-40-31-64-31-24 0-44 10-61 34" fill="#465b50"/><path d="M90 157c10 10 23 15 38 15s29-5 39-15" fill="none" stroke="#a97560" stroke-width="5" stroke-linecap="round"/></svg>');
+ const setTemplateImage=(templateId,selector)=>{const template=stageRoot.querySelector('#'+templateId);const image=template?.content.querySelector(selector);if(image)image.src=avatar;};
+ setTemplateImage('preview_zoomed_avatar_template','.zoomed_avatar_img');
+ setTemplateImage('preview_user_avatar_template','.avatar img');
+ setTemplateImage('preview_inline_avatar_template','.inline_avatar img');
+ setTemplateImage('preview_character_create_template','#avatar_load_preview');
+ setTemplateImage('preview_group_chats_template','#group_avatar_preview img');
+ stageRoot.querySelector('#preview_group_avatars_template')?.content.querySelectorAll('img').forEach(image=>image.src=avatar);
  const message=stageRoot.querySelector('.mes[is_user="false"]');
  const media=message?.querySelector('.mes_media_wrapper');
  const files=message?.querySelector('.mes_file_wrapper');
