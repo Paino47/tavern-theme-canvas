@@ -13,3 +13,14 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run build
+      - name: Install Chromium for browser smoke tests
+        run: npx --yes playwright@1.66.0 install --with-deps chromium
+      - name: Run desktop, mobile, interaction, and export smoke tests
+        run: npm run test:browser
+      - name: Upload browser screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tavern-canvas-browser-smoke
+          path: test-results/
+          if-no-files-found: ignore
