@@ -387,10 +387,11 @@ async function run() {
     if (!toggle || !panel) return false;
     toggle.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     const opened = panel.classList.contains('openDrawer');
+    const openedDisplay = getComputedStyle(panel).display;
     toggle.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    return { opened, closed: panel.classList.contains('closedDrawer') };
+    return { opened, openedDisplay, closed: panel.classList.contains('closedDrawer'), closedDisplay: getComputedStyle(panel).display };
   })()`);
-  assert(drawer?.opened && drawer?.closed, '原生抽屉应能打开和关闭', drawer);
+  assert(drawer?.opened && drawer?.openedDisplay !== 'none' && drawer?.closed && drawer?.closedDisplay === 'none', '原生抽屉应能打开和关闭', drawer);
   completed.push('原生抽屉开关');
 
   await evaluate(`document.querySelector('#leftContent [data-select="aiMessage"]')?.click()`);
