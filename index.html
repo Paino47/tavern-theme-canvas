@@ -58,7 +58,189 @@
 <div id="clickSlidersTips" class="toggle-description wide100p editable-slider-notification">Click slider numbers to input manually.</div>
 <div id="labModeWarning" class="redWarningBG textAlignCenter displayNone">MAD LAB MODE ON</div>
 <a class="topRightInset" href="https://docs.sillytavern.app/usage/common-settings/" target="_blank" title="Documentation on sampling parameters"><span class="note-link-span fa-solid fa-circle-question"></span></a>
-<div class="scrollableInner"><div class="flex-container flexNoGap" id="ai_response_configuration"><div id="respective-presets-block" class="width100p"><div id="kobold_api-presets"><div class="margin0 title_restorable standoutHeader"><strong>Kobold Presets</strong><div class="flex-container gap3px"><div class="margin0 menu_button_icon menu_button" title="Import preset"><i class="fa-solid fa-file-import"></i></div><div class="margin0 menu_button_icon menu_button" title="Export preset"><i class="fa-solid fa-file-export"></i></div></div></div><div class="range-block"><div class="range-block-title">Preset</div><select id="kobold_api_preset" class="text_pole"><option>Default</option></select></div></div><div id="openai_api-presets"><div class="margin0 title_restorable standoutHeader"><strong>Chat Completion Presets</strong></div><div class="range-block"><div class="range-block-title">Preset</div><select id="openai_api_preset" class="text_pole"><option>Default</option></select></div></div></div></div>
+<div class="scrollableInner">
+<div class="flex-container flexNoGap" id="ai_response_configuration">
+<div id="respective-presets-block" class="width100p stage-node" data-node="generationPresets">
+<div id="kobold_api-presets" class="stage-node" data-node="koboldPresetPanel">
+                                <div class="margin0 title_restorable standoutHeader">
+                                    <strong>
+                                        <span data-i18n="kobldpresets">Kobold Presets</span>
+                                    </strong>
+
+                                    <div class="flex-container gap3px">
+                                        <div data-preset-manager-import="kobold" class="margin0 menu_button_icon menu_button" title="Import preset" data-i18n="[title]Import preset">
+                                            <i class="fa-fw fa-solid fa-file-import"></i>
+                                        </div>
+                                        <div data-preset-manager-export="kobold" class="margin0 menu_button_icon menu_button" title="Export preset" data-i18n="[title]Export preset">
+                                            <i class="fa-fw fa-solid fa-file-export"></i>
+                                        </div>
+                                        <div data-preset-manager-delete="kobold" class="margin0 menu_button_icon menu_button" title="Delete the preset" data-i18n="[title]Delete the preset">
+                                            <i class="fa-fw fa-solid fa-trash-can"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex-container flexNoGap">
+                                    <select id="settings_preset" data-preset-manager-for="kobold" class="flex1 text_pole stage-node" data-node="koboldPresetSelect">
+                                        <option value="gui" data-i18n="guikoboldaisettings">GUI KoboldAI Settings</option>
+                                    </select>
+                                    <div class="flex-container marginLeft5 gap3px">
+                                        <input type="file" hidden data-preset-manager-file="kobold" accept=".json, .settings">
+                                        <div data-preset-manager-update="kobold" class="menu_button menu_button_icon" title="Update current preset" data-i18n="[title]Update current preset">
+                                            <i class="fa-fw fa-solid fa-save"></i>
+                                        </div>
+                                        <div data-preset-manager-rename="kobold" class="menu_button menu_button_icon" title="Rename current preset" data-i18n="[title]Rename current preset">
+                                            <i class="fa-fw fa-solid fa-pencil"></i>
+                                        </div>
+                                        <div data-preset-manager-new="kobold" class="menu_button menu_button_icon" title="Save preset as" data-i18n="[title]Save preset as">
+                                            <i class="fa-fw fa-solid fa-file-circle-plus"></i>
+                                        </div>
+                                        <div data-preset-manager-restore="kobold" class="menu_button menu_button_icon" title="Restore current preset" data-i18n="[title]Restore current preset">
+                                            <i class="fa-fw fa-solid fa-recycle"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+<div id="openai_api-presets" class="stage-node" data-node="openaiPresetPanel">
+                                <div>
+                                    <div class="margin0 title_restorable standoutHeader">
+                                        <strong>
+                                            <span data-i18n="openaipresets">Chat Completion Presets</span>
+                                        </strong>
+
+                                        <div class="flex-container gap3px">
+                                            <label for="bind_preset_to_connection" class="margin0 menu_button menu_button_icon" title="Bind presets to API connections" data-i18n="[title]Bind presets to API connections">
+                                                <input id="bind_preset_to_connection" type="checkbox" class="displayNone" />
+                                                <i class="fa-fw fa-solid fa-link toggleOn"></i>
+                                                <i class="fa-fw fa-solid fa-link-slash toggleOff"></i>
+                                            </label>
+                                            <div id="import_oai_preset" class="margin0 menu_button menu_button_icon" title="Import preset" data-i18n="[title]Import preset">
+                                                <i class="fa-fw fa-solid fa-file-import"></i>
+                                            </div>
+                                            <div id="export_oai_preset" class="margin0 menu_button menu_button_icon" title="Export preset" data-i18n="[title]Export preset">
+                                                <i class="fa-fw fa-solid fa-file-export"></i>
+                                            </div>
+                                            <div id="delete_oai_preset" class="margin0 menu_button menu_button_icon" title="Delete the preset" data-i18n="[title]Delete the preset">
+                                                <i class="fa-fw fa-solid fa-trash-can"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex-container flexNoGap">
+                                        <select id="settings_preset_openai" class="flex1 text_pole stage-node" data-node="openaiPresetSelect" data-preset-manager-for="openai">
+                                            <option value="gui" data-i18n="Default">Default</option>
+                                        </select>
+                                        <div class="flex-container marginLeft5 gap3px">
+                                            <input id="openai_preset_import_file" type="file" accept=".json,.settings" hidden />
+                                            <div id="update_oai_preset" class="menu_button menu_button_icon" title="Update current preset" data-i18n="[title]Update current preset">
+                                                <i class="fa-fw fa-solid fa-save"></i>
+                                            </div>
+                                            <div data-preset-manager-rename="openai" class="menu_button menu_button_icon" title="Rename current preset" data-i18n="[title]Rename current preset">
+                                                <i class="fa-fw fa-solid fa-pencil"></i>
+                                            </div>
+                                            <div id="new_oai_preset" class="menu_button menu_button_icon" title="Save preset as" data-i18n="[title]Save preset as">
+                                                <i class="fa-fw fa-solid fa-file-circle-plus"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+</div>
+<div id="common-gen-settings-block" class="width100p stage-node" data-node="commonGenerationSettings">
+<div id="pro-settings-block" class="flex-container gap10h5v justifyCenter">
+<div id="amount_gen_block" class="range-block-range-and-counter alignitemscenter flex-container marginBot5 flexFlowColumn flexBasis48p flexGrow flexShrink gap0 stage-node" data-node="generationLength">
+                                    <small data-i18n="response legth(tokens)">Response (tokens)</small>
+                                    <input class="neo-range-slider" type="range" id="amount_gen" name="volume" min="16" max="2048" step="1">
+                                    <div data-randomization-disabled="true" class="wide100p">
+                                        <input class="neo-range-input" type="number" min="16" max="2048" step="1" data-for="amount_gen" id="amount_gen_counter">
+                                    </div>
+                                    <div id="streaming_textgenerationwebui_block" class="flex-container alignitemscenter justifyCenter marginTop5">
+                                        <label class="checkbox_label" for="streaming_textgenerationwebui">
+                                            <input type="checkbox" id="streaming_textgenerationwebui" />
+                                            <small><span data-i18n="Streaming">Streaming</span>
+                                                <div class="margin5 fa-solid fa-circle-info opacity50p" data-i18n="[title]Streaming_desc" title="Display the response bit by bit as it is generated.&#13;When this is off, responses will be displayed all at once when they are complete."></div>
+                                            </small>
+                                        </label>
+                                    </div>
+                                    <div id="streaming_kobold_block" class="flex-container alignitemscenter justifyCenter marginTop5">
+                                        <label class="checkbox_label" for="streaming_kobold">
+                                            <input type="checkbox" id="streaming_kobold" />
+                                            <small><span data-i18n="Streaming">Streaming</span>
+                                                <div class="margin5 fa-solid fa-circle-info opacity50p" data-i18n="[title]Streaming_desc" title="Display the response bit by bit as it is generated.&#13;When this is off, responses will be displayed all at once when they are complete."></div>
+                                            </small>
+                                        </label>
+                                    </div>
+                                    <div id="streaming_novel_block" class="flex-container alignitemscenter justifyCenter marginTop5">
+                                        <label class="checkbox_label" for="streaming_novel">
+                                            <input type="checkbox" id="streaming_novel" />
+                                            <small><span data-i18n="Streaming">Streaming</span>
+                                                <div class="margin5 fa-solid fa-circle-info opacity50p" data-i18n="[title]Streaming_desc" title="Display the response bit by bit as it is generated.&#13;When this is off, responses will be displayed all at once when they are complete."></div>
+                                            </small>
+                                        </label>
+                                    </div>
+                                </div>
+<div id="max_context_block" class="range-block-range-and-counter alignitemscenter flex-container marginBot5 flexFlowColumn flexBasis48p flexGrow flexShrink gap0 stage-node" data-node="contextLength">
+                                    <small data-i18n="context size(tokens)">Context (tokens)</small>
+                                    <input class="neo-range-slider" type="range" id="max_context" name="volume" min="512" max="8192" step="64">
+                                    <div data-randomization-disabled="true" class="wide100p">
+                                        <input class="neo-range-input" type="number" min="512" max="8192" step="64" data-for="max_context" id="max_context_counter">
+                                    </div>
+                                    <div class="flex-container alignitemscenter justifyCenter marginTop5" id="max_context_unlocked_block">
+                                        <label class="checkbox_label">
+                                            <input id="max_context_unlocked" type="checkbox" />
+                                            <small><span data-i18n="unlocked">Unlocked</span>
+                                                <div id="max_context_unlocked_warning" class="fa-solid fa-circle-info opacity50p " data-i18n="[title]Only enable this if your model supports context sizes greater than 8192 tokens" title="Only enable this if your model supports context sizes greater than 8192 tokens.&#13;Increase only if you know what you're doing."></div>
+                                            </small>
+                                        </label>
+                                    </div>
+                                </div>
+</div>
+</div>
+<div id="advanced-ai-config-block" class="width100p stage-node" data-node="advancedGenerationSettings">
+<div id="kobold_api-settings">
+<div class="flex-container gap10h5v justifyCenter">
+<div class="alignitemscenter flex-container flexFlowColumn flexBasis30p flexGrow flexShrink gap0">
+                                        <small>
+                                            <span data-i18n="Temperature">Temperature</span>
+                                            <div class="fa-solid fa-circle-info opacity50p" data-i18n="[title]Temperature controls the randomness in token selection" title="Temperature controls the randomness in token selection:&#13;- low temperature (<1.0) leads to more predictable text, favoring higher probability tokens.&#13;- high temperature (>1.0) increases creativity and diversity in the output by giving lower probability tokens a better chance.&#13;Set to 1.0 for the original probabilities."></div>
+                                        </small>
+                                        <input class="neo-range-slider stage-node" data-node="temperatureSlider" type="range" id="temp" name="volume" min="0.0" max="4.0" step="0.01">
+                                        <input class="neo-range-input stage-node" data-node="temperatureCounter" type="number" min="0.0" max="4.0" step="0.01" data-for="temp" id="temp_counter">
+                                    </div>
+<div class="alignitemscenter flex-container flexFlowColumn flexBasis30p flexGrow flexShrink gap0">
+                                        <small>
+                                            <span data-i18n="Top K">Top K</span>
+                                            <div class="fa-solid fa-circle-info opacity50p" title="Top K sets a maximum amount of top tokens that can be chosen from.&#13;E.g Top K is 20, this means only the 20 highest ranking tokens will be kept (regardless of their probabilities being diverse or limited).&#13;Set to 0 to disable." data-i18n="[title]Top_K_desc"></div>
+                                        </small>
+                                        <input class="neo-range-slider stage-node" data-node="topKSlider" type="range" id="top_k" name="volume" min="0" max="100" step="1">
+                                        <input class="neo-range-input stage-node" data-node="topKCounter" type="number" min="0" max="100" step="1" data-for="top_k" id="top_k_counter">
+                                    </div>
+<div class="alignitemscenter flex-container flexFlowColumn flexBasis30p flexGrow flexShrink gap0">
+                                        <small>
+                                            Top P
+                                            <div class="fa-solid fa-circle-info opacity50p" title="Top P (a.k.a. nucleus sampling) adds up all the top tokens required to add up to the target percentage.&#13;E.g If the Top 2 tokens are both 25%, and Top P is 0.50, only the Top 2 tokens are considered.&#13;Set to 1.0 to disable." data-i18n="[title]Top_P_desc"></div>
+                                        </small>
+                                        <input class="neo-range-slider stage-node" data-node="topPSlider" type="range" id="top_p" name="volume" min="0" max="1" step="0.01">
+                                        <input class="neo-range-input stage-node" data-node="topPCounter" type="number" min="0" max="1" step="0.01" data-for="top_p" id="top_p_counter">
+                                    </div>
+<div class="alignitemscenter flex-container flexFlowColumn flexBasis30p flexGrow flexShrink gap0">
+                                        <small>
+                                            <span data-i18n="Min P">Min P</span>
+                                            <div class="fa-solid fa-circle-info opacity50p" title="Min P sets a base minimum probability.&#13;This is scaled according to the top token's probability.&#13;E.g If Top token is 80% probability, and Min P is 0.1, only tokens higher than 8% would be considered.&#13;Set to 0 to disable." data-i18n="[title]Min_P_desc"></div>
+                                        </small>
+                                        <input class="neo-range-slider stage-node" data-node="minPSlider" type="range" id="min_p" name="volume" min="0" max="1" step="0.001">
+                                        <input class="neo-range-input stage-node" data-node="minPCounter" type="number" min="0" max="1" step="0.001" data-for="min_p" id="min_p_counter">
+                                    </div>
+<div class="alignitemscenter flex-container flexFlowColumn flexBasis30p flexGrow flexShrink gap0">
+                                        <small>
+                                            <span data-i18n="rep.pen">Repetition Penalty</span>
+                                        </small>
+                                        <input class="neo-range-slider stage-node" data-node="repetitionPenaltySlider" type="range" id="rep_pen" name="volume" min="1" max="3" step="0.01">
+                                        <input class="neo-range-input stage-node" data-node="repetitionPenaltyCounter" type="number" min="1" max="3" step="0.01" data-for="rep_pen" id="rep_pen_counter">
+                                    </div>
+</div>
+</div>
+</div>
+</div>
 </div></div>
 <div id="sys-settings-button" class="drawer stage-node" data-node="navApiConnections">
 <div class="drawer-toggle drawer-header"><div id="API-status-top" class="drawer-icon fa-solid fa-plug-circle-exclamation fa-fw closedIcon" title="API Connections"></div></div>
