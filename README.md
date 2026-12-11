@@ -10,6 +10,7 @@
 - 原生 Advanced Formatting 抽屉：Context Template、Story String、Instruct Mode、序列设置、System Prompt 与停止字符串等编辑区域。
 - 原生 Backgrounds 管理器：背景适配、自动选择、文件夹、搜索/排序、批量操作、缩略图缩放、Global/Chat 列表与上传控件。
 - 原生 User Settings 面板：主题预设、头像/聊天/媒体显示方式、十类主题颜色、聊天宽度、字体缩放和模糊强度设置。
+- 原生 Extensions 面板：扩展管理/安装、32 个扩展设置容器，以及 Extras API 状态、自动连接、地址、密钥和连接控件。
 - SillyTavern 原生 Persona 管理抽屉：Persona 创建、搜索、排序、头像列表、当前 Persona 编辑、描述注入位置、连接锁定与全局设置；主要区域可独立选中调整。
 - 原生放大头像、用户 Persona 头像项、群组头像拼贴与行内头像模板预览；可选中并调整对应模板容器。
 - 聊天消息内的原生图片、画廊切换、视频、音频播放器与文件附件预览；示例附件为静态演示，不加载真实媒体或执行播放、删除操作。
