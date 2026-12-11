@@ -254,7 +254,7 @@ async function selectOverlay(mode, nodeId) {
   if (mode === 'characterCreate' || mode === 'groupChats') await screenshot('overlay-' + mode + '.png');
   await evaluate("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))");
   await waitFor(
-    "stageRoot && !stageRoot.querySelector('[data-overlay-preview-instance="true"]')",
+    `stageRoot && !stageRoot.querySelector('[data-overlay-preview-instance="true"]')`,
     mode + ' 浮层 Escape 关闭'
   );
 }
@@ -374,7 +374,7 @@ async function run() {
   assert(desktopOffset.dx === 34 && desktopOffset.dy === 21, '桌面拖动数据丢失', desktopOffset);
 
   await setViewport(390, 844, true);
-  await evaluate("document.querySelector('[data-device="mobile"]')?.click()");
+  await evaluate(`document.querySelector('[data-device="mobile"]')?.click()`);
   await waitFor("state.device === 'mobile' && document.querySelector('#stage')?.classList.contains('mobile')", '手机预览切换');
   const mobile = await evaluate(`({
     viewport: [innerWidth, innerHeight],
@@ -399,7 +399,7 @@ async function run() {
   completed.push('桌面/手机布局独立');
 
   await setViewport(1440, 1000, false);
-  await evaluate("document.querySelector('[data-device="desktop"]')?.click()");
+  await evaluate(`document.querySelector('[data-device="desktop"]')?.click()`);
   await waitFor("state.device === 'desktop' && !document.querySelector('#stage')?.classList.contains('mobile')", '返回桌面预览');
 
   const overlays = [
