@@ -331,6 +331,7 @@ async function run() {
     '酒馆原生样式表加载',
     45000
   );
+  assert(runtimeExceptions.length === 0, '画布初始化阶段出现浏览器异常', runtimeExceptions);
   const desktop = await evaluate(`({
     viewport: [innerWidth, innerHeight],
     iframe: (() => {
