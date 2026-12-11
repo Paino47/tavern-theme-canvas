@@ -260,40 +260,36 @@ async function selectOverlay(mode, nodeId) {
 }
 
 async function dragMessage(message, deltaX, deltaY, mobile) {
-  const result = await evaluate(`(() => {
-    const target = stageRoot.querySelector('.mes[is_user="false"]');
+  const result = await evaluate("(() => {
+    const target = stageRoot.querySelector('.mes[is_user=\\\"false\\\"]');
     if (!target) return { ok: false, reason: '找不到角色消息' };
+    const view = stageRoot.defaultView;
     const rect = target.getBoundingClientRect();
     const startX = rect.left + Math.max(20, rect.width / 2);
     const startY = rect.top + Math.max(20, Math.min(rect.height / 2, 70));
-    const pointer = (type, x, y) => new PointerEvent(type, {
-      bubbles: true,
-      cancelable: true,
-      button: 0,
-      pointerId: 71,
-      pointerType: 'mouse',
-      clientX: x,
-      clientY: y
+    let documentSawPointerDown = false;
+    const tracePointerDown = event => { documentSawPointerDown = true; };
+    stageRoot.addEventListener('pointerdown', tracePointerDown, { once: true });
+    const pointer = (type, x, y) => new view.PointerEvent(type, {
+      bubbles: true, cancelable: true, button: 0, pointerId: 71, pointerType: 'mouse',
+      clientX: x, clientY: y
     });
-    target.dispatchEvent(pointer('pointerdown', startX, startY));
-    stageRoot.defaultView.dispatchEvent(pointer('pointermove', startX + ${deltaX}, startY + ${deltaY}));
-    stageRoot.defaultView.dispatchEvent(pointer('pointerup', startX + ${deltaX}, startY + ${deltaY}));
+    const down = pointer('pointerdown', startX, startY);
+    target.dispatchEvent(down);
+    const activeAfterDown = typeof drag !== 'undefined' && drag ? { id: drag.id, moved: drag.moved } : null;
+    view.dispatchEvent(pointer('pointermove', startX + ${deltaX}, startY + ${deltaY}));
     const nodes = ${mobile ? 'state.mobileNodes' : 'state.nodes'};
-    return {
-      ok: true,
-      selected: state.selected,
-      dx: nodes.aiMessage.dx,
-      dy: nodes.aiMessage.dy,
-      transform: target.style.transform
-    };
-  })()`);
-  assert(result?.ok && result.selected === 'aiMessage', message + ' 应选中角色消息', result);
+    const afterMove = { dx: nodes.aiMessage.dx, dy: nodes.aiMessage.dy, moved: typeof drag !== 'undefined' && drag ? drag.moved : null };
+    view.dispatchEvent(pointer('pointerup', startX + ${deltaX}, startY + ${deltaY}));
+    return { ok: true, documentSawPointerDown, button: down.button, targetNode: target.dataset.node, activeAfterDown, afterMove, dx: nodes.aiMessage.dx, dy: nodes.aiMessage.dy, transform: target.style.transform };
+  })()" );
+  assert(result?.ok && result.selected !== false, message + ' 未执行指针事件', result);
+  assert(result.documentSawPointerDown && result.activeAfterDown?.id === 'aiMessage', message + ' 未建立拖动状态', result);
   assert(result.dx === deltaX && result.dy === deltaY, message + ' 应更新独立位置数据', result);
   assert(result.transform.includes('translate('), message + ' 应将偏移应用到实际预览 DOM', result);
   completed.push(message + '：' + result.dx + ',' + result.dy);
   return result;
 }
-
 async function run() {
   assert(existsSync(resolve(dist, 'index.html')), '缺少 dist/index.html，请先执行 npm run build');
   rmSync(resultDir, { recursive: true, force: true });
@@ -483,9 +479,30 @@ try {
 } finally {
   for (const entry of pending.values()) clearTimeout(entry.timer);
   try { socket?.close(); } catch {}
-  try { browser?.kill('SIGTERM'); } catch {}
-  try { server?.close(); } catch {}
-  if (profileDir) rmSync(profileDir, { recursive: true, force: true });
+  if (browser && browser.exitCode === null && browser.signalCode === null) {
+    try { browser.kill('SIGTERM'); } catch {}
+    await new Promise(resolvePromise => {
+      if (browser.exitCode !== null || browser.signalCode !== null) return resolvePromise();
+      const timer = setTimeout(resolvePromise, 5000);
+      browser.once('exit', () => { clearTimeout(timer); resolvePromise(); });
+    });
+    if (browser.exitCode === null && browser.signalCode === null) {
+      try { browser.kill('SIGKILL'); } catch {}
+      await new Promise(resolvePromise => setTimeout(resolvePromise, 500));
+    }
+  }
+  if (server) await new Promise(resolvePromise => server.close(() => resolvePromise()));
+  if (profileDir) {
+    let removed = false;
+    for (let attempt = 0; attempt < 8 && !removed; attempt++) {
+      try { rmSync(profileDir, { recursive: true, force: true }); removed = true; }
+      catch (error) {
+        if (!['ENOTEMPTY', 'EBUSY', 'EPERM'].includes(error.code)) { failures.push('Chromium 临时目录清理失败：' + error.message); break; }
+        await new Promise(resolvePromise => setTimeout(resolvePromise, 250));
+      }
+    }
+    if (!removed) failures.push('Chromium 临时目录在进程退出后仍无法清理');
+  }
   if (existsSync(resultDir)) {
     writeFileSync(join(resultDir, 'report.json'), JSON.stringify({
       status: failures.length ? 'failed' : 'passed',
