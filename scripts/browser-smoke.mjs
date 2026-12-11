@@ -260,30 +260,29 @@ async function selectOverlay(mode, nodeId) {
 }
 
 async function dragMessage(message, deltaX, deltaY, mobile) {
-  const result = await evaluate("(() => {
-    const target = stageRoot.querySelector('.mes[is_user=\\\"false\\\"]');
-    if (!target) return { ok: false, reason: '找不到角色消息' };
-    const view = stageRoot.defaultView;
-    const rect = target.getBoundingClientRect();
-    const startX = rect.left + Math.max(20, rect.width / 2);
-    const startY = rect.top + Math.max(20, Math.min(rect.height / 2, 70));
-    let documentSawPointerDown = false;
-    const tracePointerDown = event => { documentSawPointerDown = true; };
-    stageRoot.addEventListener('pointerdown', tracePointerDown, { once: true });
-    const pointer = (type, x, y) => new view.PointerEvent(type, {
-      bubbles: true, cancelable: true, button: 0, pointerId: 71, pointerType: 'mouse',
-      clientX: x, clientY: y
-    });
-    const down = pointer('pointerdown', startX, startY);
-    target.dispatchEvent(down);
-    const activeAfterDown = typeof drag !== 'undefined' && drag ? { id: drag.id, moved: drag.moved } : null;
-    view.dispatchEvent(pointer('pointermove', startX + ${deltaX}, startY + ${deltaY}));
-    const nodes = ${mobile ? 'state.mobileNodes' : 'state.nodes'};
-    const afterMove = { dx: nodes.aiMessage.dx, dy: nodes.aiMessage.dy, moved: typeof drag !== 'undefined' && drag ? drag.moved : null };
-    view.dispatchEvent(pointer('pointerup', startX + ${deltaX}, startY + ${deltaY}));
-    return { ok: true, documentSawPointerDown, button: down.button, targetNode: target.dataset.node, activeAfterDown, afterMove, dx: nodes.aiMessage.dx, dy: nodes.aiMessage.dy, transform: target.style.transform };
-  })()" );
-  assert(result?.ok && result.selected !== false, message + ' 未执行指针事件', result);
+  const expression = [
+    '(() => {',
+    '  const target = stageRoot.querySelector(\'.mes[is_user="false"]\');',
+    '  if (!target) return { ok: false, reason: "找不到角色消息" };',
+    '  const view = stageRoot.defaultView;',
+    '  const rect = target.getBoundingClientRect();',
+    '  const startX = rect.left + Math.max(20, rect.width / 2);',
+    '  const startY = rect.top + Math.max(20, Math.min(rect.height / 2, 70));',
+    '  let documentSawPointerDown = false;',
+    '  stageRoot.addEventListener("pointerdown", () => { documentSawPointerDown = true; }, { once: true });',
+    '  const pointer = (type, x, y) => new view.PointerEvent(type, { bubbles: true, cancelable: true, button: 0, pointerId: 71, pointerType: "mouse", clientX: x, clientY: y });',
+    '  const down = pointer("pointerdown", startX, startY);',
+    '  target.dispatchEvent(down);',
+    '  const activeAfterDown = typeof drag !== "undefined" && drag ? { id: drag.id, moved: drag.moved } : null;',
+    '  view.dispatchEvent(pointer("pointermove", startX + ' + deltaX + ', startY + ' + deltaY + '));',
+    '  const nodes = ' + (mobile ? 'state.mobileNodes' : 'state.nodes') + ';',
+    '  const afterMove = { dx: nodes.aiMessage.dx, dy: nodes.aiMessage.dy, moved: typeof drag !== "undefined" && drag ? drag.moved : null };',
+    '  view.dispatchEvent(pointer("pointerup", startX + ' + deltaX + ', startY + ' + deltaY + '));',
+    '  return { ok: true, selected: state.selected, documentSawPointerDown, button: down.button, targetNode: target.dataset.node, activeAfterDown, afterMove, dx: nodes.aiMessage.dx, dy: nodes.aiMessage.dy, transform: target.style.transform };',
+    '})()'
+  ].join('\n');
+  const result = await evaluate(expression);
+  assert(result?.ok && result.selected === 'aiMessage', message + ' 应选中角色消息', result);
   assert(result.documentSawPointerDown && result.activeAfterDown?.id === 'aiMessage', message + ' 未建立拖动状态', result);
   assert(result.dx === deltaX && result.dy === deltaY, message + ' 应更新独立位置数据', result);
   assert(result.transform.includes('translate('), message + ' 应将偏移应用到实际预览 DOM', result);
