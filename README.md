@@ -6,6 +6,7 @@
 
 - 桌面端 / 手机端酒馆模拟预览。
 - 原生 AI 生成设置：Kobold 与 Chat Completion 预设、回复/上下文长度、Temperature、Top K、Top P、Min P、重复惩罚及对应数值输入；可分别选中调整。
+- 原生 API 连接预览：AI Horde、KoboldAI、NovelAI 与 Chat Completion 的服务商选择、API Key/地址、模型选择和连接按钮。 各服务商表单以静态样例并列展示，不会连接外部 API 或保存密钥。
 - SillyTavern 原生 Persona 管理抽屉：Persona 创建、搜索、排序、头像列表、当前 Persona 编辑、描述注入位置、连接锁定与全局设置；主要区域可独立选中调整。
 - 原生放大头像、用户 Persona 头像项、群组头像拼贴与行内头像模板预览；可选中并调整对应模板容器。
 - 聊天消息内的原生图片、画廊切换、视频、音频播放器与文件附件预览；示例附件为静态演示，不加载真实媒体或执行播放、删除操作。
